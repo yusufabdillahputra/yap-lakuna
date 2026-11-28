@@ -165,7 +165,7 @@ Panduan › Versi web. Yang perlu disiapkan di server:
    cd /opt/lakuna
    grep -q '^TOTP_ENCRYPTION_KEY=.' .env || {
      sed -i '/^TOTP_ENCRYPTION_KEY=/d' .env
-     echo "TOTP_ENCRYPTION_KEY=$(openssl rand -hex 32)" >> .env
+     printf '\nTOTP_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)" >> .env
    }
    docker compose up -d
    ```
@@ -205,7 +205,9 @@ sendiri dari salinan repo (`docker-compose.build.yaml`), build web dulu
 
 ```bash
 cd /opt/lakuna-src/lakuna_flutter
-flutter build web --release --no-web-resources-cdn --base-href /app/
+# Ganti 0.172.0 dengan versi tag yang dibangun (dipakai cek versi server).
+flutter build web --release --no-web-resources-cdn --base-href /app/ \
+  --dart-define=LAKUNA_VERSION=0.172.0
 rm -rf ../lakuna_server/deploy/caddy/web
 cp -r build/web ../lakuna_server/deploy/caddy/web
 ```
@@ -385,7 +387,7 @@ menawarkan **Server sendiri**.
 | Gambar tidak muncul di perangkat lain | `S3_ENDPOINT` harus bisa dibuka dari perangkat; `docker compose logs server s3`. |
 | Gambar tidak muncul hanya di versi web | Aturan CORS bucket (lihat [Gambar di object storage](#gambar-di-object-storage)); konsol browser (F12) menyebut *CORS*. |
 | `https://<domain>/app/` kosong atau 404 | `Caddyfile` lama atau image `lakuna-caddy` sebelum v0.172.0: ambil ulang `Caddyfile`, `docker compose pull && docker compose up -d`. |
-| Login web: *Server belum diatur untuk verifikasi 2 langkah* | `TOTP_ENCRYPTION_KEY` kosong di `.env` (lihat [Versi web](#versi-web)). |
-| `docker compose pull`: *unauthorized* / *denied* | Paket image di GHCR masih privat. Pemilik repo: GitHub › Packages › `lakuna-server` (dan `lakuna-caddy`) › Package settings › Change visibility › Public (sekali saja). Atau build di VPS dari salinan repo: `cd /opt/lakuna-src/lakuna_server/deploy && docker compose --env-file /opt/lakuna/.env -f docker-compose.yaml -f docker-compose.build.yaml build`, lalu `docker compose up -d` di `/opt/lakuna`. |
+| Aplikasi kasir: *Server belum diatur untuk verifikasi 2 langkah* saat mengaktifkan; login web: *Verifikasi 2 langkah belum aktif* | `TOTP_ENCRYPTION_KEY` kosong di `.env` (lihat [Versi web](#versi-web)), lalu pemilik mengaktifkan 2 langkah dari aplikasi kasir. |
+| `docker compose pull`: *unauthorized* / *denied* | Paket image di GHCR masih privat. Pemilik repo: GitHub › Packages › `lakuna-server` (dan `lakuna-caddy`) › Package settings › Change visibility › Public (sekali saja). Atau build di VPS dari salinan repo (salin build web dulu, lihat [Build web sendiri](#build-web-sendiri)): `cd /opt/lakuna-src/lakuna_server/deploy && docker compose --env-file /opt/lakuna/.env -f docker-compose.yaml -f docker-compose.build.yaml build`, lalu `docker compose up -d` di `/opt/lakuna`. |
 | Backup gagal | `docker compose logs backup` (baris `backup gagal`). Backup lama tidak dihapus selama backup baru gagal. |
 | Disk penuh | `docker system df -v`, kurangi `BACKUP_KEEP_DAYS`, pindahkan gambar ke object storage, `docker image prune`. |

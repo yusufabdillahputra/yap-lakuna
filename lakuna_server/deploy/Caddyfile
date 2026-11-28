@@ -10,16 +10,6 @@
 {$LAKUNA_SCHEME:https}://{$LAKUNA_DOMAIN} {
 	encode zstd gzip
 
-	# Aktivasi, kode pasang, dan login/daftar pemilik: per alamat IP.
-	@auth path /activation/* /emailIdp/* /jwtRefresh/* /totp/* /webAccess/*
-	rate_limit @auth {
-		zone auth {
-			key {remote_host}
-			events {$AUTH_RATE_LIMIT:30}
-			window 1m
-		}
-	}
-
 	# Versi web (F2-02): alamat tanpa path dibuka di /app/.
 	redir / /app/
 	redir /app /app/
@@ -37,7 +27,19 @@
 		file_server
 	}
 
+	# Batas laju ada di dalam handle API: rate_limit diurutkan setelah
+	# handle/handle_path, jadi di luar blok ini tidak pernah dijalankan.
 	handle {
+		# Aktivasi, kode pasang, dan login/daftar pemilik: per alamat IP.
+		@auth path /activation/* /emailIdp/* /jwtRefresh/* /totp/* /webAccess/*
+		rate_limit @auth {
+			zone auth {
+				key {remote_host}
+				events {$AUTH_RATE_LIMIT:30}
+				window 1m
+			}
+		}
+
 		# Sync dan media: batas longgar agar satu perangkat rusak tidak
 		# membanjiri server.
 		rate_limit {

@@ -36,8 +36,9 @@ memantau semua cabang. Modul F2-02 selesai.
   server lama, verifikasi 2 langkah wajib, `totp-reset`, build web
   sendiri), aturan CORS untuk object storage penyedia lain, dan tiga baris
   *Masalah umum* baru.
-- Tes `lakuna_server/deploy/test/caddy_web_test.sh` (20 cek dengan Caddy
-  sungguhan dan hulu tiruan) dijalankan job CI *Build image Caddy*.
+- Tes `lakuna_server/deploy/test/caddy_web_test.sh` (23 cek dengan Caddy
+  sungguhan dan hulu tiruan, termasuk batas laju zona `auth`) dijalankan
+  job CI *Build image Caddy*.
 
 ### Diubah
 
@@ -60,6 +61,12 @@ memantau semua cabang. Modul F2-02 selesai.
   baru tidak menyajikan `/app/`.
 - Rilis kini memuat aset `Lakuna-<versi>-web.zip`; job *Image server +
   Caddy* menunggu job *Web*.
+- Perbaikan dari review sebelum rilis: batas laju zona `auth` dipindah ke
+  dalam blok `handle` API. Di luar blok itu `rate_limit` diurutkan Caddy
+  setelah `handle`/`handle_path` sehingga tidak pernah dijalankan.
+  Panduan VPS: perintah `TOTP_ENCRYPTION_KEY` aman untuk `.env` tanpa baris
+  baru di akhir, build web sendiri membawa `LAKUNA_VERSION`, gejala kunci
+  TOTP kosong dibetulkan.
 - Uji ujung ke ujung lokal: image Caddy + server lokal, Chromium membuka
   `/app/`, login pemilik + TOTP, dashboard, ubah harga di web, perangkat
   Linux (Xvfb) menerima harga baru lewat sync.

@@ -45,12 +45,12 @@ docker run -d --name "$id-up" --network "$id" --network-alias server --network-a
   -v "$work/up.Caddyfile:/etc/caddy/Caddyfile:ro" "$image" >/dev/null
 docker run -d --name "$id-caddy" --network "$id" -p 127.0.0.1::80 \
   -e LAKUNA_DOMAIN=localhost -e LAKUNA_SCHEME=http -e ACME_EMAIL=uji@contoh.id \
-  -e MEDIA_DOMAIN=http://media.localhost \
+  -e MEDIA_DOMAIN=http://media.localhost -e AUTH_RATE_LIMIT=5 \
   -v "$deploy/Caddyfile:/etc/caddy/Caddyfile:ro" "$image" >/dev/null
 port=$(docker port "$id-caddy" 80/tcp | head -n1 | sed 's/.*://')
 base="http://127.0.0.1:$port"
 for _ in $(seq 1 30); do
-  curl -s -o /dev/null -H 'Host: localhost' "$base/readyz" && break
+  curl -sf -o /dev/null -H 'Host: localhost' "$base/readyz" && break
   sleep 1
 done
 
@@ -95,6 +95,18 @@ check "preflight tidak diteruskan ke s3" '! printf "%s" "$r" | grep -q "^s3 "'
 r=$(get media.localhost /lakuna-media/a.webp -H 'Origin: http://localhost')
 check "GET media diteruskan ke s3" 'printf "%s" "$r" | grep -q "s3 GET /lakuna-media/a.webp"'
 check "GET media: satu Allow-Origin domain utama" '[ "$(printf "%s\n" "$r" | grep -ci "^access-control-allow-origin:")" = 1 ] && [ "$(hdr "$r" Access-Control-Allow-Origin)" = http://localhost ]'
+
+# Batas laju zona auth (AUTH_RATE_LIMIT=5 per menit; satu permintaan
+# /webAccess sudah terkirim di atas): permintaan ke-6 dan seterusnya 429.
+last=
+for _ in 1 2 3 4 5 6; do
+  last=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Host: localhost' "$base/totp/status")
+done
+check "zona auth: /totp dibatasi (429)" '[ "$last" = 429 ]'
+r=$(get localhost /sync/status -X POST)
+check "zona auth tidak membatasi /sync" '[ "$(code "$r")" = 200 ]'
+r=$(get localhost /app/)
+check "zona auth tidak membatasi /app/" '[ "$(code "$r")" = 200 ]'
 
 if [ "$fails" -ne 0 ]; then
   echo "$fails tes gagal"
