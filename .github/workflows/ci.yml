@@ -277,6 +277,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Build web tiruan: job Build web sudah menguji build Flutter-nya.
+      - name: Build web tiruan
+        run: |
+          mkdir -p lakuna_server/deploy/caddy/web/assets
+          printf '<!doctype html><title>Lakuna web</title>\n' > lakuna_server/deploy/caddy/web/index.html
+          printf 'console.log(1)\n' > lakuna_server/deploy/caddy/web/main.dart.js
+          printf 'aset\n' > lakuna_server/deploy/caddy/web/assets/a.txt
       - run: docker build -t lakuna-caddy:ci lakuna_server/deploy/caddy
       - name: Caddyfile sah
         run: |
@@ -289,3 +296,5 @@ jobs:
             -e ACME_EMAIL=ci@contoh.id -e MEDIA_DOMAIN=http://media.invalid \
             -v "$PWD/lakuna_server/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
             lakuna-caddy:ci caddy validate --config /etc/caddy/Caddyfile
+      - name: Web di /app/, API ke server, CORS media
+        run: CADDY_IMAGE=lakuna-caddy:ci sh lakuna_server/deploy/test/caddy_web_test.sh

@@ -153,6 +153,7 @@ ulang riwayat.
 | v0.169.0 | Versi web tahap 1: aplikasi di browser, gabung dengan kode pasang, pemilih cabang (F2-02) | #178 |
 | v0.170.0 | Versi web tahap 2: login pemilik + verifikasi 2 langkah, sesi berakhir, Keluar (F2-02) | #179 |
 | v0.171.0 | Dashboard semua cabang 2.3: KPI, per cabang, per jam, terlaris, Perlu perhatian, Unduh laporan (F2-02) | #180 |
+| v0.172.0 | Versi web di paket VPS: Caddy `/app/`, image Caddy berisi build web, aset `-web.zip`, CORS media, panduan Versi web (F2-02 selesai) | #181 |
 
 Semua modul Fase 1 di `specs/README.md` sudah dirilis. Yang tersisa adalah
 gap per modul (tabel **Status & gap** di tiap spec, cari `| Belum |`).

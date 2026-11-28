@@ -16,3 +16,6 @@ pubspec_overrides.yaml
 # Build
 build/
 coverage/
+
+# Build web yang disalin untuk image Caddy (lihat docs/server/vps.md)
+lakuna_server/deploy/caddy/web/

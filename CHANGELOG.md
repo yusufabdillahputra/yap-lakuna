@@ -7,6 +7,70 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
 
 ## [Unreleased]
 
+## [0.172.0] - 2026-11-29
+
+Tahap 4, tahap terakhir modul F2-02 (versi web dan dashboard): paket
+server VPS kini menyajikan **Lakuna versi web** di `https://<domain>/app/`,
+jadi pemilik toko cukup membuka alamat server di browser untuk masuk dan
+memantau semua cabang. Modul F2-02 selesai.
+
+### Ditambahkan
+
+- **Versi web di paket VPS**: Caddy menyajikan build web di `/app/`.
+  `https://<domain>/` dan `/app` dialihkan ke `/app/`; path di bawah
+  `/app/` yang bukan berkas dijawab `index.html` (rute aplikasi sendiri
+  memakai `#`, mis. `/app/#/dashboard`). Endpoint API, `/readyz`, dan sync
+  tetap di path yang sama.
+- **Image `lakuna-caddy` membawa build web** di `/srv/app`, dibangun dari
+  aset rilis baru **`Lakuna-<versi>-web.zip`** (job rilis *Web*: `flutter
+  build web --release --no-web-resources-cdn --base-href /app/`, cek tanpa
+  aset internet dan versi aset SQLite web).
+- **CORS domain gambar** (`MEDIA_DOMAIN`, profil `s3`): preflight
+  `OPTIONS` dijawab Caddy dengan `Access-Control-Allow-Origin` hanya untuk
+  `https://<LAKUNA_DOMAIN>`, metode `GET, PUT`, header `Content-Type`, agar
+  versi web bisa mengunduh dan mengunggah gambar lewat URL presigned.
+- **Panduan › Versi web** (ID + EN, tangkapan layar halaman masuk):
+  alamat `/app/`, mengaktifkan verifikasi 2 langkah, masuk di browser,
+  kode pasang untuk staf, dan bedanya dengan aplikasi kasir.
+- `docs/server/vps.md`: bagian **Versi web** (`TOTP_ENCRYPTION_KEY` untuk
+  server lama, verifikasi 2 langkah wajib, `totp-reset`, build web
+  sendiri), aturan CORS untuk object storage penyedia lain, dan tiga baris
+  *Masalah umum* baru.
+- Tes `lakuna_server/deploy/test/caddy_web_test.sh` (23 cek dengan Caddy
+  sungguhan dan hulu tiruan, termasuk batas laju zona `auth`) dijalankan
+  job CI *Build image Caddy*.
+
+### Diubah
+
+- Semua berkas di `/app/` dikirim dengan `Cache-Control: no-cache`
+  (validasi ulang dengan ETag): nama berkas build web Flutter tidak memuat
+  hash, jadi cache panjang bisa menahan versi lama setelah server
+  diperbarui.
+- Batas laju zona `sync` kini hanya untuk API, bukan untuk berkas versi
+  web, agar memuat aplikasi di browser tidak menghabiskan jatah sync per
+  IP. Zona `auth` (aktivasi, login, `webAccess`, `totp`) tidak berubah.
+- Header CORS dari object storage SeaweedFS (`*`) diganti asal domain
+  utama.
+
+### Catatan teknis
+
+- Tanpa header COOP/COEP (hasil spike tahap 1): SQLite web memakai OPFS
+  tanpa keduanya, dan COEP akan memblokir gambar dari domain media.
+- Server yang dipasang sebelum versi ini perlu mengambil ulang
+  `Caddyfile` dari paket deploy versi ini; image lama tanpa `Caddyfile`
+  baru tidak menyajikan `/app/`.
+- Rilis kini memuat aset `Lakuna-<versi>-web.zip`; job *Image server +
+  Caddy* menunggu job *Web*.
+- Perbaikan dari review sebelum rilis: batas laju zona `auth` dipindah ke
+  dalam blok `handle` API. Di luar blok itu `rate_limit` diurutkan Caddy
+  setelah `handle`/`handle_path` sehingga tidak pernah dijalankan.
+  Panduan VPS: perintah `TOTP_ENCRYPTION_KEY` aman untuk `.env` tanpa baris
+  baru di akhir, build web sendiri membawa `LAKUNA_VERSION`, gejala kunci
+  TOTP kosong dibetulkan.
+- Uji ujung ke ujung lokal: image Caddy + server lokal, Chromium membuka
+  `/app/`, login pemilik + TOTP, dashboard, ubah harga di web, perangkat
+  Linux (Xvfb) menerima harga baru lewat sync.
+
 ## [0.171.0] - 2026-11-29
 
 Tahap 3 modul F2-02 (versi web dan dashboard): **Dashboard semua cabang**
@@ -9790,7 +9854,8 @@ sinkronisasi, dan kerangka aplikasi dengan tema Forui `conhcc`.
 - Tes integrasi server memakai PostgreSQL tertanam Serverpod dan berjalan di
   CI.
 
-[Unreleased]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.171.0...HEAD
+[Unreleased]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.172.0...HEAD
+[0.172.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.171.0...v0.172.0
 [0.171.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.170.0...v0.171.0
 [0.170.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.169.0...v0.170.0
 [0.169.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.168.0...v0.169.0

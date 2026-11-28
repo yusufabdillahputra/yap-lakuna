@@ -9,19 +9,24 @@ untuk dua keperluan:
 - **[Pasang server sendiri](#pasang-server-sendiri)**: satu toko memasang
   server untuk dirinya sendiri, dari sewa VPS sampai kode aktivasi pertama.
 
+Server yang sama juga menyajikan **Lakuna versi web** di
+`https://<domain>/app/` (lihat [Versi web](#versi-web)).
+
 Isi paket ada di [`lakuna_server/deploy/`](../../lakuna_server/deploy):
 
 | Berkas | Isi |
 | --- | --- |
 | `docker-compose.yaml` | Layanan `server` (Lakuna), `postgres` (database), `caddy` (HTTPS otomatis + batas laju), `backup` (pg_dump harian), dan `s3` (object storage gambar SeaweedFS, opsional, profil `s3`). |
 | `docker-compose.build.yaml` | Tambahan untuk build image sendiri dari salinan repo (bila tidak menarik dari GHCR). |
-| `Caddyfile` | HTTPS Let's Encrypt untuk domain server, batas permintaan per IP untuk aktivasi/kode pasang/login dan sync. |
+| `Caddyfile` | HTTPS Let's Encrypt untuk domain server, versi web di `/app/`, batas permintaan per IP untuk aktivasi/kode pasang/login dan sync, CORS domain gambar. |
 | `.env.example` | Contoh pengaturan: domain, rahasia, SMTP, object storage. |
 | `backup.sh` | Skrip backup yang dipakai layanan `backup`. |
 
 Image server dan Caddy diterbitkan setiap rilis di GitHub Container Registry
 (`ghcr.io/yusufabdillahputra/lakuna-server` dan `lakuna-caddy`, tag versi
-mis. `0.168.0` dan `latest`), jadi VPS tidak perlu membangun apa pun.
+mis. `0.172.0` dan `latest`), jadi VPS tidak perlu membangun apa pun. Image
+`lakuna-caddy` sudah membawa build versi web (sama dengan aset rilis
+`Lakuna-<versi>-web.zip`).
 
 ## Kebutuhan
 
@@ -67,9 +72,9 @@ ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 443/udp 
 ### 3. Ambil paket deploy
 
 ```bash
-# Ganti v0.168.0 dengan rilis terbaru (halaman Releases), agar berkas paket
+# Ganti v0.172.0 dengan rilis terbaru (halaman Releases), agar berkas paket
 # sama dengan image server.
-git clone --depth 1 --branch v0.168.0 https://github.com/yusufabdillahputra/yap-lakuna.git /opt/lakuna-src
+git clone --depth 1 --branch v0.172.0 https://github.com/yusufabdillahputra/yap-lakuna.git /opt/lakuna-src
 cp -r /opt/lakuna-src/lakuna_server/deploy /opt/lakuna
 cd /opt/lakuna
 cp .env.example .env
@@ -124,6 +129,8 @@ periksa DNS dan port 80/443 (`docker compose logs caddy`).
 
 Uji dari komputer lain: buka `https://sync.tokoanda.id/readyz` di browser.
 Halaman menjawab `OK` (atau kosong dengan status 200) bila server siap.
+`https://sync.tokoanda.id/` dialihkan ke halaman masuk versi web
+(`/app/`).
 
 ### 6. Buat kode aktivasi pertama
 
@@ -141,6 +148,73 @@ Aktifkan versi hosting**, pilih **Server sendiri**, isi
 `https://sync.tokoanda.id` dan kode aktivasi, lalu ikuti langkahnya (lihat
 Panduan › Versi hosting di aplikasi). Perangkat lain bergabung dengan kode
 pasang dari perangkat utama.
+
+## Versi web
+
+Pemilik toko membuka `https://<domain>/app/` di Chrome, Edge, Firefox, atau
+Safari terbaru (komputer atau HP) dan masuk dengan email + kata sandi akun
+pemilik serta kode verifikasi 2 langkah. Langkah di aplikasi ada di
+Panduan › Versi web. Yang perlu disiapkan di server:
+
+1. **`TOTP_ENCRYPTION_KEY` terisi** di `.env` (langkah 4). Tanpa itu server
+   menolak mengaktifkan verifikasi 2 langkah, dan login web tidak bisa
+   dipakai. Server yang dipasang sebelum v0.170.0 (kunci belum ada atau
+   kosong):
+
+   ```bash
+   cd /opt/lakuna
+   grep -q '^TOTP_ENCRYPTION_KEY=.' .env || {
+     sed -i '/^TOTP_ENCRYPTION_KEY=/d' .env
+     printf '\nTOTP_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)" >> .env
+   }
+   docker compose up -d
+   ```
+
+   Jangan ganti kunci ini setelah ada pemilik yang
+   mengaktifkan 2 langkah: rahasia authenticator mereka tidak bisa dibuka
+   lagi dan harus diatur ulang.
+2. **Pemilik mengaktifkan verifikasi 2 langkah** dari aplikasi kasir:
+   Pengaturan › Versi hosting › *Verifikasi 2 langkah* › **Aktifkan** (PIN
+   pemilik, email + kata sandi akun, pindai kode QR, simpan 8 kode
+   cadangan). Login web akun tanpa 2 langkah ditolak.
+3. **`Caddyfile` versi baru** (mulai v0.172.0) dan image `lakuna-caddy`
+   yang sama versinya. Server yang dipasang sebelumnya: ambil ulang
+   `Caddyfile` (lihat [Pembaruan versi](#pembaruan-versi)).
+
+Perangkat web juga bisa bergabung dengan **kode pasang** dari perangkat
+utama (tautan *Pakai kode pasang* di halaman masuk), mis. untuk komputer
+back office staf. Data toko disimpan di penyimpanan browser
+(OPFS); satu browser hanya bisa membuka Lakuna di satu tab sekaligus.
+
+### Pemilik kehilangan authenticator
+
+Bila HP authenticator hilang dan kode cadangan juga tidak ada, admin server
+menghapus verifikasi 2 langkah akun itu:
+
+```bash
+docker compose exec server ./bin/admin totp-reset --email pemilik@tokoanda.id
+```
+
+Lalu pemilik mengaktifkannya lagi dari aplikasi kasir (langkah 2).
+
+### Build web sendiri
+
+Image `lakuna-caddy` dari GHCR sudah berisi build web. Bila membangun image
+sendiri dari salinan repo (`docker-compose.build.yaml`), build web dulu
+(butuh Flutter 3.47.9) dan salin ke `deploy/caddy/web/`:
+
+```bash
+cd /opt/lakuna-src/lakuna_flutter
+# Ganti 0.172.0 dengan versi tag yang dibangun (dipakai cek versi server).
+flutter build web --release --no-web-resources-cdn --base-href /app/ \
+  --dart-define=LAKUNA_VERSION=0.172.0
+rm -rf ../lakuna_server/deploy/caddy/web
+cp -r build/web ../lakuna_server/deploy/caddy/web
+```
+
+Atau unduh `Lakuna-<versi>-web.zip` dari halaman Releases dan ekstrak ke
+`deploy/caddy/web/`. Build web tidak memuat apa pun dari internet; semua
+aset (font, CanvasKit, SQLite) ada di folder itu.
 
 ## Admin server hosting
 
@@ -217,11 +291,23 @@ toko lebih hemat memakai object storage S3-compatible:
   pull/up/down` ikut menyertakan SeaweedFS, lalu jalankan
   `docker compose up -d`. Layanan `s3-init` membuat
   bucket privat otomatis (aman dijalankan ulang). Caddy membuka
-  `MEDIA_DOMAIN` dengan HTTPS dan meneruskannya ke SeaweedFS.
+  `MEDIA_DOMAIN` dengan HTTPS, meneruskannya ke SeaweedFS, dan mengizinkan
+  CORS dari `https://<LAKUNA_DOMAIN>` agar versi web bisa mengunduh dan
+  mengunggah gambar.
 - **Object storage penyedia** (IDCloudhost Object Storage, Cloudflare R2,
   Wasabi, dll.): isi `S3_ENDPOINT`, `S3_ACCESS_KEY`,
   `S3_SECRET_KEY`, `S3_BUCKET`, `S3_REGION` dari penyedia (R2 memakai
   region `auto`), kosongkan `MEDIA_DOMAIN`, lalu `docker compose up -d`.
+  Agar gambar tampil di versi web, tambahkan aturan **CORS** di bucket
+  penyedia: asal (origin) `https://<LAKUNA_DOMAIN>`, metode `GET` dan
+  `PUT`, header `Content-Type`. Contoh format S3 (R2, Wasabi, IDCloudhost):
+
+  ```json
+  [{"AllowedOrigins": ["https://sync.tokoanda.id"],
+    "AllowedMethods": ["GET", "PUT"],
+    "AllowedHeaders": ["Content-Type"],
+    "MaxAgeSeconds": 86400}]
+  ```
 
 `S3_ENDPOINT` harus alamat yang bisa dibuka **dari perangkat kasir**:
 aplikasi mengunggah dan mengunduh gambar langsung ke alamat itu dengan URL
@@ -276,7 +362,7 @@ docker compose up -d
 docker compose logs --since 5m server           # migrasi diterapkan otomatis
 ```
 
-Untuk mengunci versi, isi `LAKUNA_SERVER_IMAGE=ghcr.io/yusufabdillahputra/lakuna-server:0.168.0`
+Untuk mengunci versi, isi `LAKUNA_SERVER_IMAGE=ghcr.io/yusufabdillahputra/lakuna-server:0.172.0`
 (dan `LAKUNA_CADDY_IMAGE` sejenis) di `.env`. Bila berkas paket
 (`docker-compose.yaml`, `Caddyfile`) berubah di rilis baru, ambil ulang:
 `git -C /opt/lakuna-src fetch --depth 1 origin tag vX.Y.Z` lalu
@@ -299,6 +385,9 @@ menawarkan **Server sendiri**.
 | Kode verifikasi email tidak datang | Pengaturan SMTP; sementara ambil kode dari tabel `serverpod_log` (lihat langkah `.env`). |
 | *Terlalu banyak permintaan* (HTTP 429) | Batas laju Caddy per IP; naikkan `AUTH_RATE_LIMIT` / `SYNC_RATE_LIMIT` bila banyak kasir memakai satu IP (NAT kantor). |
 | Gambar tidak muncul di perangkat lain | `S3_ENDPOINT` harus bisa dibuka dari perangkat; `docker compose logs server s3`. |
-| `docker compose pull`: *unauthorized* / *denied* | Paket image di GHCR masih privat. Pemilik repo: GitHub › Packages › `lakuna-server` (dan `lakuna-caddy`) › Package settings › Change visibility › Public (sekali saja). Atau build di VPS dari salinan repo: `cd /opt/lakuna-src/lakuna_server/deploy && docker compose --env-file /opt/lakuna/.env -f docker-compose.yaml -f docker-compose.build.yaml build`, lalu `docker compose up -d` di `/opt/lakuna`. |
+| Gambar tidak muncul hanya di versi web | Aturan CORS bucket (lihat [Gambar di object storage](#gambar-di-object-storage)); konsol browser (F12) menyebut *CORS*. |
+| `https://<domain>/app/` kosong atau 404 | `Caddyfile` lama atau image `lakuna-caddy` sebelum v0.172.0: ambil ulang `Caddyfile`, `docker compose pull && docker compose up -d`. |
+| Aplikasi kasir: *Server belum diatur untuk verifikasi 2 langkah* saat mengaktifkan; login web: *Verifikasi 2 langkah belum aktif* | `TOTP_ENCRYPTION_KEY` kosong di `.env` (lihat [Versi web](#versi-web)), lalu pemilik mengaktifkan 2 langkah dari aplikasi kasir. |
+| `docker compose pull`: *unauthorized* / *denied* | Paket image di GHCR masih privat. Pemilik repo: GitHub › Packages › `lakuna-server` (dan `lakuna-caddy`) › Package settings › Change visibility › Public (sekali saja). Atau build di VPS dari salinan repo (salin build web dulu, lihat [Build web sendiri](#build-web-sendiri)): `cd /opt/lakuna-src/lakuna_server/deploy && docker compose --env-file /opt/lakuna/.env -f docker-compose.yaml -f docker-compose.build.yaml build`, lalu `docker compose up -d` di `/opt/lakuna`. |
 | Backup gagal | `docker compose logs backup` (baris `backup gagal`). Backup lama tidak dihapus selama backup baru gagal. |
 | Disk penuh | `docker system df -v`, kurangi `BACKUP_KEEP_DAYS`, pindahkan gambar ke object storage, `docker image prune`. |
