@@ -348,7 +348,8 @@ Sama dengan aplikasi. Dashboard: `reports:view`. Pengaturan TOTP: pemilik
 | Tanda *F2* di menu | 2.3 | Tidak direncanakan | Tanda di kanvas adalah catatan fase desain, tidak berarti bagi staf toko. |
 | Tautan Stok minimum cabang lain | 2.3 | Belum | Layar Stok per cabang; baris cabang lain di *Perlu perhatian* tanpa tautan. |
 | Konflik sync ke layar F2-03 | 2.3 | Belum | Sementara ke kartu *Versi hosting*. |
-| Web di paket VPS | — | Belum | Tahap 4. |
+| Web di paket VPS | — | Dirilis v0.172.0 | Caddy menyajikan `/app/` (SPA, `no-cache` untuk semua berkas web, tanpa COOP/COEP), `/` → `/app/`, image `lakuna-caddy` berisi build web dari aset `Lakuna-<versi>-web.zip`, CORS situs `MEDIA_DOMAIN`. Panduan *Versi web* + `docs/server/vps.md`. |
+| Rute web di URL path | — | Belum | Aplikasi memakai rute `#` (`/app/#/dashboard`); Caddy sudah menjawab path apa pun di `/app/` dengan `index.html` bila nanti pindah ke path URL. |
 | Login web manajer | 2.2 | Belum | Hanya pemilik (akun email tenant). |
 | Kasir di web | — | Tidak direncanakan | Kasir tetap di perangkat dengan PIN. |
 | Item menu F2-03–05 | 2.3 | Belum | Muncul bersama modulnya. |

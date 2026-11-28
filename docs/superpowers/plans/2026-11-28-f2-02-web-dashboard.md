@@ -479,19 +479,19 @@ Tugas 3 dan 6.
   `verifyPasswordResetCode` / `finishPasswordReset`, kata sandi baru diketik
   dua kali.
 
-- [ ] Tes gagal VM: kredensial salah → galat langkah 1; `totpNotEnabled` →
+- [x] Tes gagal VM: kredensial salah → galat langkah 1; `totpNotEnabled` →
   petunjuk aktifkan di aplikasi; dua tenant → langkah 2 memuat pilihan
   toko; `locked` → pesan dengan jam buka (zona browser); sukses →
   `preparing` lalu sesi aktif dengan `remember` yang dikirim.
-- [ ] Tes gagal (Fokus review 1): token ditolak saat outbox berisi 3 baris →
+- [x] Tes gagal (Fokus review 1): token ditolak saat outbox berisi 3 baris →
   layar sesi berakhir menyebut 3 dan database belum dihapus sebelum
   *Keluar sekarang*.
-- [ ] Tes gagal widget: layout dua kolom ≥ 600 px, menumpuk < 600 px;
+- [x] Tes gagal widget: layout dua kolom ≥ 600 px, menumpuk < 600 px;
   pilihan bahasa mengganti teks; tombol *Masuk* nonaktif sampai isian
   lengkap.
-- [ ] Implementasi, tes lulus; uji manual Playwright (login, salah kode,
+- [x] Implementasi, tes lulus; uji manual Playwright (login, salah kode,
   kunci, keluar), tangkapan layar terang + gelap + mobile.
-- [ ] Rilis 0.170.0: PR, CI, review, merge, cek aset.
+- [x] Rilis 0.170.0: PR, CI, review, merge, cek aset.
 
 ## Tahap 3 · Dashboard semua cabang (v0.171.0)
 
@@ -598,7 +598,7 @@ Tugas 3 dan 6.
   hanya bila hosting aktif dan izin `reports:view`.
 - [x] Implementasi, tes lulus; uji manual web + Xvfb (data demo 2 cabang),
   tangkapan layar terang/gelap/mobile.
-- [ ] Rilis 0.171.0: PR, CI, review, merge, cek aset.
+- [x] Rilis 0.171.0: PR, CI, review, merge, cek aset.
 
 ## Tahap 4 · Web di paket VPS (v0.172.0)
 
@@ -619,8 +619,8 @@ Tugas 3 dan 6.
   tanpa COEP, `/sync/status` tetap ke server, preflight `OPTIONS` situs
   media dengan `Origin` domain utama mendapat `Access-Control-Allow-Origin`).
 
-- [ ] Tes gagal skrip (Caddyfile lama), jalankan `sh lakuna_server/deploy/test/caddy_web_test.sh`: gagal.
-- [ ] Implementasi; tes lulus; `caddy validate` CI lulus. Commit.
+- [x] Tes gagal skrip (Caddyfile lama), jalankan `sh lakuna_server/deploy/test/caddy_web_test.sh`: gagal.
+- [x] Implementasi; tes lulus; `caddy validate` CI lulus. Commit.
 
 ### Tugas 17: Panduan, uji ujung ke ujung, rilis 0.172.0
 
@@ -631,7 +631,7 @@ Tugas 3 dan 6.
   CHANGELOG 0.172.0, versi `0.172.0+175`, spec (Status & gap semua
   tahap), `specs/README.md`, STATUS-JEDA, memori proyek.
 
-- [ ] Uji ujung ke ujung: compose lokal (`docker-compose.build.yaml`, atau
+- [x] Uji ujung ke ujung: compose lokal (`docker-compose.build.yaml`, atau
   Caddy + server biner bila Docker tidak ada) → Chromium membuka
   `https://localhost/app/` → login + TOTP (kode dari `totpCode` di skrip
   uji) → dashboard → ubah harga → perangkat Linux Xvfb menerima. Tangkapan
