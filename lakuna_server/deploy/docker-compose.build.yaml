@@ -1,6 +1,9 @@
 # Build image di mesin sendiri (dari salinan repo), bukan menarik dari GHCR:
 #   cd <repo>/lakuna_server/deploy
 #   docker compose -f docker-compose.yaml -f docker-compose.build.yaml build
+# Image Caddy membawa versi web: salin dulu hasil `flutter build web
+# --release --no-web-resources-cdn --base-href /app/` ke caddy/web/
+# (langkah lengkap di docs/server/vps.md).
 services:
   server:
     build:
