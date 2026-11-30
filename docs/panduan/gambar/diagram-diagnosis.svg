@@ -8,7 +8,7 @@
 
   <!-- Start -->
   <rect x="300" y="14" width="400" height="44" rx="22" fill="#18181B"/>
-  <text x="500" y="42" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aplikasi: "Server tidak bisa dihubungi"</text>
+  <text x="500" y="42" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aplikasi: "Server tidak terjangkau"</text>
   <path d="M500 58 L500 80" stroke="#52525B" stroke-width="2" marker-end="url(#a)"/>
 
   <!-- Q1 -->

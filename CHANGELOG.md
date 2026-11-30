@@ -9,7 +9,7 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
 
 ### Ditambahkan
 
-- **Buku Panduan Teknis Lakuna** (`docs/panduan/`, PDF 52 halaman dan
+- **Buku Panduan Teknis Lakuna** (`docs/panduan/`, PDF 54 halaman dan
   DOCX) untuk pembaca teknis pemula: ringkasan memakai aplikasi (setup
   toko, kasir, F&B, produk, stok, laporan, backup) dan setup server di VPS
   langkah demi langkah dengan contoh IDCloudhost dan Hostinger: SSH,
@@ -30,6 +30,15 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
   (`InternetAddress.anyIPv6`), jadi server gagal menyala dengan
   `errno = 97` di host yang IPv6-nya dimatikan di kernel
   (`ipv6.disable=1`). Dicatat di tabel pemecahan masalah buku.
+
+### Diperbaiki
+
+- `docs/server/vps.md` › *Backup dan pulihkan* tidak lagi menyebut bahwa
+  perangkat mengirim ulang data setelah server dipulihkan. Perangkat tidak
+  mengirim ulang perubahan yang sudah diterima server, dan posisi tarik
+  datanya lebih maju dari server yang dipulihkan, jadi pemulihan kini
+  ditandai sebagai jalan terakhir dan pindah VPS menghentikan server lama
+  sebelum backup terakhir.
 
 ## [0.172.0] - 2026-11-29
 

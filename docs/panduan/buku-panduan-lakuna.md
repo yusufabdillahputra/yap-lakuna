@@ -30,9 +30,12 @@ hasilnya.
 - **Lampiran**: ringkasan perintah, penjelasan setiap isian `.env`, daftar
   hal yang belum tersedia, dan glosarium.
 
-**Versi.** Isi buku disesuaikan dengan kode Lakuna **v0.172.0** (rilis 28
-November 2026). Langkah dan perintah server di Bagian II sudah diuji
-dengan paket deploy versi itu (Docker Compose, Postgres 16, Caddy). Bila
+**Versi.** Isi buku disesuaikan dengan kode Lakuna **v0.172.0** (rilis 29
+November 2026). Perintah Docker di Bab 15, 16, dan 19 sudah dijalankan
+ulang dengan paket deploy versi itu (Docker Compose, Postgres 16, Caddy) di
+komputer uji, dan contoh keluarannya diambil dari uji itu. Langkah
+pengamanan VPS, DNS, dan sertifikat HTTPS mengikuti praktik standar Ubuntu
+24.04; hasil di VPS Anda bisa sedikit berbeda. Bila
 Anda memakai versi yang lebih baru, utamakan berkas
 `docs/server/vps.md` di repositori dan Panduan di dalam aplikasi; keduanya
 selalu ikut diperbarui setiap rilis.
@@ -140,11 +143,12 @@ teratas (paling baru), lalu buka bagian **Assets**.
 | Linux (Ubuntu/Debian) | `lakuna_<versi>_amd64.deb` | `sudo apt install ./lakuna_<versi>_amd64.deb` |
 | Android HP/tablet | `Lakuna-<versi>-android-uji.apk` | Lihat peringatan di bawah |
 | iPhone/iPad | `Lakuna-<versi>-ios-unsigned.ipa` | Hanya untuk pengujian |
-| Server (versi web) | `Lakuna-<versi>-web.zip` | Sudah termasuk di image server, tidak perlu diunduh |
+| Server (versi web) | `Lakuna-<versi>-web.zip` | Sudah termasuk di image `lakuna-caddy`, tidak perlu diunduh |
 
 **Memeriksa keaslian unduhan (opsional).** Setiap rilis menyertakan
-`SHA256SUMS.txt`. Di Linux/macOS, letakkan di folder yang sama lalu
-jalankan `sha256sum -c SHA256SUMS.txt --ignore-missing`. Di Windows
+`SHA256SUMS.txt`. Letakkan di folder yang sama, lalu di Linux jalankan
+`sha256sum -c SHA256SUMS.txt --ignore-missing`, atau di macOS
+`shasum -a 256 -c SHA256SUMS.txt --ignore-missing`. Di Windows
 PowerShell: `Get-FileHash .\Lakuna-<versi>-windows-x64-setup.exe`, lalu
 cocokkan angkanya dengan isi `SHA256SUMS.txt`.
 
@@ -238,7 +242,9 @@ dicocokkan dengan mutasi rekening.
   benar-benar masuk (cek notifikasi/mutasi), tekan **Sudah Terbayar**.
   Jangan percaya tangkapan layar pelanggan saja. Pemilik bisa mewajibkan
   PIN manajer untuk konfirmasi ini.
-- **Kartu / transfer**: catat nomor referensi dan rekening tujuan.
+- **Kartu / transfer**: catat nomor referensi dan rekening tujuan
+  (daftar rekening diisi di **Pengaturan › Penjualan & stok › Rekening
+  transfer**).
 - **Bagi beberapa metode** (split payment): mis. sebagian tunai, sebagian
   QRIS.
 - **Kredit / piutang**: untuk pelanggan terdaftar dengan limit; bisa
@@ -253,8 +259,9 @@ serta nama merchant.
 
 ## 3.5 Struk, void, dan retur
 
-- Struk bisa dicetak ke printer thermal **Bluetooth atau LAN (ESC/POS)**,
-  atau disimpan/dibagikan sebagai PDF. Atur di **Pengaturan › Struk &
+- Struk bisa dicetak ke printer thermal **LAN (ESC/POS)**, **Bluetooth**
+  (Android), printer biasa/USB lewat dialog cetak sistem, atau
+  disimpan/dibagikan sebagai PDF. Atur di **Pengaturan › Struk &
   printer**.
 - Menu **Riwayat**: cari nota (nomor, pelanggan, nama barang, referensi),
   cetak ulang, **retur** sebagian/penuh, atau **void** dengan persetujuan
@@ -328,9 +335,9 @@ buka kunci PIN, dan tab **Log masuk** (siapa masuk/keluar kapan).
 
 ## 7.2 Pengaturan toko
 
-**Pengaturan** berisi: Profil toko, Cabang ini, Metode pembayaran (QRIS,
-rekening transfer), Struk & printer, Pajak & service, Penjualan & stok
-(mis. izinkan stok minus, target margin), Data & backup, **Versi
+**Pengaturan** berisi: Profil toko, Cabang ini, Metode pembayaran (QRIS
+statis), Struk & printer, Pajak & service, Penjualan & stok
+(mis. izinkan stok minus, rekening transfer, target margin), Data & backup, **Versi
 hosting**, Tampilan & bahasa, dan Tentang Lakuna.
 
 ## 7.3 Panduan di dalam aplikasi
@@ -342,7 +349,7 @@ daripada Bagian I buku ini. Gunakan kolom cari bila lupa langkahnya.
 
 **Pengaturan › Data & backup**:
 
-- **Buat backup** menghasilkan berkas `.zip` berisi seluruh data dan
+- **Backup sekarang** menghasilkan berkas `.zip` berisi seluruh data dan
   gambar. Backup bisa diberi **kata sandi** (dienkripsi).
 - Di komputer desktop ada **backup otomatis** (setiap 6/12/24 jam, simpan
   3 sampai 30 berkas).
@@ -447,7 +454,8 @@ seluruhnya seperti contoh Hostinger.
 - **Snapshot**: salinan utuh VM sebelum perubahan besar (mis. sebelum
   memperbarui Lakuna). Ini pelengkap, bukan pengganti backup database di
   Bab 19.
-- **Console di panel**: terminal darurat lewat browser bila SSH terkunci.
+- **Console di panel**: layar VPS lewat browser, tetap bisa dipakai bila
+  SSH terkunci. Masuk dengan username dan kata sandi user Anda.
 - **Public IP** bisa dipertahankan saat VM diganti.
 
 ::: peringatan
@@ -488,8 +496,11 @@ seterusnya, dibayar di muka per periode. Panel kendalinya bernama
 
 ## 10.3 Fitur Hostinger yang berguna
 
-- **Terminal browser** (*Browser terminal / Web console*) di Ringkasan
-  VPS: terminal darurat bila SSH terkunci.
+- **Terminal browser** di Ringkasan VPS: membuka SSH sebagai `root` di
+  tab baru. Setelah Bab 12.4 (root tidak boleh login) terminal ini **tidak
+  bisa dipakai lagi**. Untuk keadaan darurat pakai **VPS Web Console**
+  (konsol layar VPS, tidak lewat SSH; masuk dengan user `admin` dan kata
+  sandinya) atau **Recovery mode** di hPanel.
 - **Firewall** di **Keamanan › Firewall**: firewall di sisi Hostinger,
   sebelum paket sampai ke VPS. Bila Anda membuat konfigurasi firewall di
   sini, **wajib** menambahkan aturan masuk untuk TCP 22, TCP 80, TCP 443,
@@ -556,19 +567,31 @@ kata sandi, dan pembaruan otomatis.
 ::: peringatan
 Kerjakan berurutan dan **jangan menutup jendela SSH yang sedang terbuka**
 sampai login dengan cara baru sudah dicoba di jendela kedua. Bila salah
-langkah dan terkunci, pakai console/terminal browser di panel penyedia
-(Bab 9.3 / 10.3).
+langkah dan terkunci, pakai konsol di panel penyedia yang tidak lewat SSH
+(Bab 9.3 / 10.3). Konsol itu meminta **kata sandi user** Anda, jadi simpan
+kata sandi user `admin` walau nanti login SSH memakai kunci.
 :::
 
 ## 12.1 Perbarui sistem, zona waktu, dan user non-root
 
-Masih sebagai `root` (atau user IDCloudhost dengan `sudo` di depan setiap
-perintah):
+Sebagai `root` (Hostinger):
 
 ```bash
 apt update && apt upgrade -y
 timedatectl set-timezone Asia/Jakarta
 ```
+
+Sebagai user biasa (IDCloudhost), setiap perintah diberi `sudo`:
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo timedatectl set-timezone Asia/Jakarta
+```
+
+Bila muncul layar biru *"A new version of configuration file
+/etc/ssh/sshd_config is available"*, pilih **keep the local version
+currently installed**. Bila muncul layar *Daemons using outdated
+libraries* (needrestart), tekan Enter untuk menerima pilihan bawaan.
 
 Bila sistem meminta *reboot* setelah pembaruan kernel, jalankan `reboot`,
 tunggu satu menit, lalu login lagi.
@@ -594,6 +617,14 @@ Keluarannya harus memuat kata `sudo`.
 
 Mulai bagian berikutnya, semua perintah dijalankan sebagai user `admin`
 dengan `sudo` di depan perintah yang butuh hak administrator.
+
+::: catatan
+Buku ini memakai nama user **`admin`**. Bila Anda memakai nama lain (mis.
+username buatan di panel IDCloudhost), ganti `admin` dengan nama itu di
+**semua** perintah berikutnya, termasuk `chown`, `usermod`, `ssh`, dan
+`scp`. Perintah yang berjalan di VPS juga bisa memakai `$USER`, yang
+otomatis berisi nama user yang sedang login.
+:::
 
 ## 12.2 Membuat SSH key di komputer Anda
 
@@ -633,6 +664,20 @@ ssh admin@<IP-VPS>
 
 Kali ini SSH meminta **passphrase kunci**, bukan kata sandi user. Bila
 bisa masuk, lanjutkan.
+
+**Bila langkah di atas gagal dengan `Permission denied (publickey)`**:
+VPS Anda sudah menolak login kata sandi, biasanya karena SSH key sudah
+ditempel saat membuat VPS (key itu terpasang untuk `root`). Masuk sebagai
+`root` dengan key itu, lalu salin key ke user `admin`:
+
+```bash
+mkdir -p /home/admin/.ssh
+cp ~/.ssh/authorized_keys /home/admin/.ssh/
+chown -R admin:admin /home/admin/.ssh
+chmod 700 /home/admin/.ssh && chmod 600 /home/admin/.ssh/authorized_keys
+```
+
+Setelah itu `ssh admin@<IP-VPS>` dari komputer Anda harus berhasil.
 
 ## 12.4 Matikan login root dan login kata sandi
 
@@ -751,10 +796,16 @@ upgrade -y` dan `sudo reboot` bila diminta.
 ## 12.8 Swap (untuk VPS 2 GB RAM)
 
 Swap adalah "RAM cadangan" di disk agar server tidak mati saat memori
-penuh sesaat (mis. saat memperbarui image).
+penuh sesaat (mis. saat memperbarui image). Periksa dulu:
 
 ```bash
 free -h
+```
+
+Bila baris `Swap` sudah bukan `0B`, lewati bagian ini. Bila `0B`, buat
+swap 2 GB:
+
+```bash
 sudo fallocate -l 2G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
@@ -762,9 +813,6 @@ sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 free -h
 ```
-
-Lewati bagian ini bila `free -h` pertama sudah menampilkan baris `Swap`
-yang bukan `0B`.
 
 # Bab 13 · Memasang Docker
 
@@ -926,6 +974,17 @@ untuk Gmail `smtp.gmail.com` port 587 dengan *App Password* (akun harus
 memakai verifikasi 2 langkah). Periksa nilai pastinya di panel email
 masing-masing. Tanpa SMTP, kode verifikasi bisa dibaca di log server
 (Bab 16.2).
+
+**Langkah 4 (disarankan): kunci versi image** agar sama dengan paket yang
+diambil di 15.1 (ganti `0.172.0` dengan versi Anda, tanpa huruf `v`):
+
+```bash
+LAKUNA_SERVER_IMAGE=ghcr.io/yusufabdillahputra/lakuna-server:0.172.0
+LAKUNA_CADDY_IMAGE=ghcr.io/yusufabdillahputra/lakuna-caddy:0.172.0
+```
+
+Tanpa ini, server memakai image `latest` yang bisa lebih baru dari berkas
+paket Anda. Cara memperbarui versi ada di Bab 20.
 
 Simpan (**Ctrl+O**, Enter) dan keluar (**Ctrl+X**). Penjelasan setiap
 isian ada di Lampiran B.
@@ -1120,10 +1179,11 @@ ada di web.
 
 1. Buka `https://sync.tokoanda.id/app/` di Chrome, Edge, Firefox, atau
    Safari terbaru (bukan mode penyamaran).
-2. Isi email dan kata sandi pemilik. Centang **Ingat perangkat ini 30
-   hari** hanya di komputer sendiri (tanpa centang sesi berakhir setelah
-   12 jam).
-3. Ketik kode 6 angka dari authenticator, **Verifikasi**.
+2. Isi email dan kata sandi pemilik. **Ingat perangkat ini 30 hari**
+   sudah tercentang; di komputer bersama **hapus centangnya** (sesi
+   berakhir setelah 12 jam).
+3. Tekan **Masuk**, lalu ketik kode 6 angka dari authenticator (atau satu
+   kode cadangan) dan tekan **Verifikasi**.
 4. Tunggu *Menyiapkan data toko*, lalu pilih cabang di bilah atas.
 
 ![Halaman masuk versi web.](gambar/layar-web.jpg){width=88%}
@@ -1161,7 +1221,8 @@ S3-compatible.
 **Pilihan A: SeaweedFS di VPS yang sama.**
 
 1. Buat A record kedua, mis. `media.tokoanda.id` → IP VPS (tanpa AAAA).
-2. Tambahkan di `.env`:
+2. Di `.env`, ubah isian berikut (sudah ada di berkas) dan tambahkan baris
+   `COMPOSE_PROFILES=s3`:
 
 ```bash
 MEDIA_DOMAIN=media.tokoanda.id
@@ -1241,8 +1302,15 @@ Simpan hasilnya di komputer kantor dan di penyimpanan awan (Google
 Drive, dll.). Setelah tersalin, hapus folder `backups-*` di VPS
 (`rm -r /opt/lakuna/backups-2026-11-30`) agar disk tidak penuh.
 
-Bila memakai SeaweedFS (Bab 18), salin juga gambarnya:
-`docker compose cp s3:/data ./s3-$(date +%F)`.
+Bila memakai SeaweedFS (Bab 18), salin juga gambarnya. Hentikan SeaweedFS
+sebentar agar salinannya utuh (perangkat mengulang unggahan gambar
+nanti):
+
+```bash
+docker compose stop s3
+docker compose cp s3:/data ./s3-$(date +%F)
+docker compose start s3
+```
 
 ::: catatan
 **Snapshot penyedia** (IDCloudhost/Hostinger) menyalin seluruh VPS dan
@@ -1250,11 +1318,23 @@ bagus diambil sebelum pembaruan besar. Tetapi snapshot tersimpan di
 penyedia yang sama, jadi tetap simpan backup database di luar.
 :::
 
-## 19.3 Memulihkan backup
+## 19.3 Memulihkan backup (jalan terakhir)
+
+Pulihkan backup hanya bila database server rusak atau hilang. Selama
+server masih berjalan, data toko aman di server **dan** di setiap
+perangkat; tidak ada yang perlu dipulihkan.
 
 ::: peringatan
 Pemulihan **mengganti** seluruh data server dengan isi backup. Buat
 backup baru dulu (19.1) agar keadaan sekarang tidak hilang.
+
+**Perangkat tidak otomatis menyamakan diri setelah pemulihan.** Perubahan
+yang sudah diterima server sebelum pemulihan **tidak dikirim ulang** oleh
+perangkat, dan posisi tarik data perangkat lebih maju dari server yang
+dipulihkan sehingga perubahan baru dari perangkat lain bisa terlewat.
+Perangkat dan kode pasang yang dibuat setelah waktu backup juga hilang
+(perangkat itu melihat *Server menolak token*). Jadi semua penjualan yang
+masuk server setelah waktu backup tidak ada di server yang dipulihkan.
 :::
 
 ```bash
@@ -1265,19 +1345,54 @@ docker compose exec postgres pg_restore -U lakuna -d lakuna --clean --if-exists 
 docker compose start server
 ```
 
-Perangkat yang sudah sync lebih baru dari backup tetap memegang data
-terbarunya dan mengirimnya lagi pada sync berikutnya.
+Setelah pemulihan, data di perangkat tetap utuh (perangkat menyimpan
+semua datanya sendiri), tetapi server dan perangkat tidak lagi selaras.
+Catat waktu backup yang dipulihkan, periksa laporan per perangkat, dan
+hubungi pengembang Lakuna untuk menyelaraskan ulang perangkat.
+
+::: belum
+**Belum tersedia**: penyelarasan ulang otomatis perangkat setelah server
+dipulihkan dari backup lama (lihat Lampiran C).
+:::
 
 ## 19.4 Pindah ke VPS baru
 
-1. Di VPS lama: backup sekarang (19.1) dan salin ke komputer (19.2).
-   Simpan juga `/opt/lakuna/.env`.
-2. Siapkan VPS baru (Bab 9 sampai 13), ambil paket versi yang sama (15.1).
-3. Salin **`.env` lama** ke `/opt/lakuna/.env` di VPS baru (jangan buat
-   rahasia baru), lalu `docker compose up -d`.
-4. Unggah berkas backup ke VPS baru dengan `scp`, lalu pulihkan (19.3).
-5. Ubah A record domain ke IP VPS baru. Aplikasi tidak perlu diubah
-   karena alamatnya tetap domain yang sama.
+Kuncinya: hentikan server lama **sebelum** backup terakhir, supaya tidak
+ada penjualan yang masuk ke server lama setelah backup. Selama
+perpindahan, kasir tetap berjualan offline dan perubahan menunggu di
+perangkat.
+
+1. Siapkan VPS baru (Bab 9 sampai 13) dan ambil paket versi yang **sama**
+   dengan server lama (15.1). Jangan nyalakan dulu.
+2. Di VPS lama, hentikan server lalu backup:
+
+```bash
+cd /opt/lakuna
+docker compose stop caddy server
+docker compose exec backup sh /usr/local/bin/lakuna-backup once
+docker compose cp backup:/backups ./backups-pindah
+```
+
+3. Salin berkas backup terbaru dan `/opt/lakuna/.env` ke komputer Anda
+   (`scp`), lalu ke VPS baru.
+4. Di VPS baru, taruh **`.env` lama** di `/opt/lakuna/.env` (jangan buat
+   rahasia baru), lalu nyalakan database saja dan pulihkan:
+
+```bash
+cd /opt/lakuna
+docker compose up -d postgres
+docker compose cp ./lakuna-<tanggal>.dump postgres:/tmp/pulih.dump
+docker compose exec postgres pg_restore -U lakuna -d lakuna --clean --if-exists /tmp/pulih.dump
+```
+
+5. Ubah A record domain ke IP VPS baru dan tunggu sampai `dig +short A
+   sync.tokoanda.id` menampilkan IP baru (Bab 14.2).
+6. Nyalakan semuanya: `docker compose up -d`. Caddy meminta sertifikat
+   baru; bila gagal karena DNS belum berganti, tunggu lalu
+   `docker compose restart caddy`.
+7. Periksa `https://sync.tokoanda.id/readyz`, lalu tekan **Sync sekarang**
+   di perangkat. Aplikasi tidak perlu diubah karena alamatnya tetap domain
+   yang sama. Setelah semua perangkat tersinkron, VPS lama boleh dihapus.
 
 # Bab 20 · Memperbarui versi
 
@@ -1308,11 +1423,12 @@ cd /opt/lakuna && docker compose pull && docker compose up -d
 ```
 
 Jangan menimpa `.env`. Bandingkan `.env.example` baru dengan `.env` Anda
-(`diff <(grep -o '^[A-Z_]*' /opt/lakuna-src/lakuna_server/deploy/.env.example) <(grep -o '^[A-Z_]*' /opt/lakuna/.env)`)
+(`diff <(grep -o '^[A-Z0-9_]*' /opt/lakuna-src/lakuna_server/deploy/.env.example) <(grep -o '^[A-Z0-9_]*' /opt/lakuna/.env)`)
 dan tambahkan isian baru yang belum ada.
 
-**Mengunci versi.** Agar `docker compose pull` tidak otomatis mengambil
-versi terbaru, isi di `.env`:
+**Versi terkunci.** Bila Anda mengunci versi image di `.env` (Bab 15.2
+langkah 4), ganti dulu angkanya ke versi baru sebelum `docker compose
+pull`, mis.:
 
 ```bash
 LAKUNA_SERVER_IMAGE=ghcr.io/yusufabdillahputra/lakuna-server:0.172.0
@@ -1365,7 +1481,7 @@ tidak memenuhi disk.
 
 | Gejala | Penyebab umum | Yang dilakukan |
 | --- | --- | --- |
-| Aplikasi: *Server tidak bisa dihubungi* | Server mati, DNS salah, port tertutup, alamat salah | Ikuti 22.1. Alamat di aplikasi `https://domain` tanpa `/app/` |
+| Aplikasi: *Server tidak terjangkau* / tidak bisa dihubungi | Server mati, DNS salah, port tertutup, alamat salah | Ikuti 22.1. Alamat di aplikasi `https://domain` tanpa `/app/` |
 | Aplikasi: *Server perlu diperbarui* | Server lebih lama dari aplikasi | Bab 20 |
 | `https://domain` peringatan sertifikat / tidak aman | Caddy belum dapat sertifikat | `docker compose logs caddy`; cek A record, port 80 terbuka, lalu tunggu. Batas Let's Encrypt: tunggu 1 jam |
 | `docker compose ps`: `server` *Restarting* | Rahasia `.env` kosong, database belum siap | `docker compose logs server`; pastikan enam rahasia terisi |
@@ -1373,14 +1489,14 @@ tidak memenuhi disk.
 | `docker compose up`: *isi POSTGRES_PASSWORD di .env* | Isian wajib kosong | Bab 15.2 |
 | `docker compose pull`: *unauthorized/denied* | Image GHCR privat atau salah nama | Periksa `LAKUNA_SERVER_IMAGE`; lihat `docs/server/vps.md` |
 | Kode verifikasi email tidak datang | SMTP salah/kosong, masuk spam | Cek folder spam; perbaiki `SMTP_*`; sementara ambil kode dari log (16.2) |
-| *Terlalu banyak permintaan* (HTTP 429) | Banyak kasir satu IP (NAT kantor) | Naikkan `AUTH_RATE_LIMIT` / `SYNC_RATE_LIMIT` di `.env`, `docker compose up -d` |
+| *Terlalu banyak percobaan masuk* / HTTP 429 | Banyak kasir satu IP (NAT kantor) | Naikkan `AUTH_RATE_LIMIT` / `SYNC_RATE_LIMIT` di `.env`, `docker compose up -d` |
 | Gambar tidak muncul di perangkat lain | `S3_ENDPOINT` tidak bisa dibuka dari perangkat | Bab 18; `docker compose logs server s3` |
 | Gambar tidak muncul hanya di web | CORS bucket | Bab 18 pilihan B; F12 di browser menyebut *CORS* |
 | `/app/` kosong atau 404 | `Caddyfile`/image Caddy lama | Ambil ulang `Caddyfile` (Bab 20), `docker compose pull && docker compose up -d` |
 | *Verifikasi 2 langkah belum aktif* (web) | Pemilik belum mengaktifkan, atau `TOTP_ENCRYPTION_KEY` kosong | Bab 17.1 dan 17.2 |
 | Chip *Perlu perhatian*: jam perangkat | Jam/tanggal perangkat manual | Atur tanggal & jam otomatis, lalu **Sync sekarang** |
 | Chip: *Server menolak token* | Perangkat dicabut atau toko dihapus | Hubungi admin server; gabung ulang dengan kode pasang |
-| Tidak bisa SSH: *Permission denied (publickey)* | Private key salah/hilang | Pakai console panel, pasang public key baru di `~/.ssh/authorized_keys` |
+| Tidak bisa SSH: *Permission denied (publickey)* | Private key salah/hilang | Pakai konsol panel yang tidak lewat SSH (IDCloudhost console, Hostinger VPS Web Console / Recovery mode), pasang public key baru di `~/.ssh/authorized_keys` |
 | Tidak bisa SSH: *Connection timed out* | Firewall panel/`ufw` menutup 22, atau IP diblokir `fail2ban` | Console panel: `sudo ufw allow OpenSSH`; `sudo fail2ban-client set sshd unbanip <IP-Anda>` |
 | Backup gagal | Disk penuh, database mati | `docker compose logs backup` (cari `backup gagal`) |
 | Disk penuh | Backup, gambar, image lama | `docker system df -v`; kurangi `BACKUP_KEEP_DAYS`; Bab 18; `docker image prune` |
@@ -1492,6 +1608,7 @@ Setelah mengubah `.env`, terapkan dengan `docker compose up -d`.
 | Installer Windows/macOS bertanda tangan penerbit | Muncul peringatan SmartScreen/Gatekeeper (Bab 2.1) | Belum dijadwalkan |
 | Printer Bluetooth Low Energy (BLE) | Bluetooth klasik dan LAN sudah ada | Menyusul |
 | Stock opname terjadwal, QRIS dinamis, e-wallet, struk WhatsApp, promo, membership, kasbon/gaji | Belum ada | Fase 3 |
+| Penyelarasan ulang perangkat setelah server dipulihkan dari backup lama | Perangkat tidak mengirim ulang perubahan yang sudah diterima server (Bab 19.3) | Belum dijadwalkan |
 | Pemindahan otomatis gambar lama dari database ke object storage | Hanya gambar baru yang masuk object storage | Belum dijadwalkan |
 
 # Lampiran D · Glosarium {.unnumbered}

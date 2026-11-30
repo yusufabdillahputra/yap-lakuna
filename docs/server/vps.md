@@ -350,8 +350,15 @@ docker compose exec postgres pg_restore -U lakuna -d lakuna --clean --if-exists 
 docker compose start server
 ```
 
-Setelah pemulihan, perangkat yang sudah sync lebih baru dari backup tetap
-memegang data terbarunya dan mengirimnya lagi pada sync berikutnya.
+Pulihkan hanya sebagai jalan terakhir (database server rusak atau
+hilang). Perangkat **tidak** otomatis menyamakan diri setelah pemulihan:
+perubahan yang sudah diterima server tidak dikirim ulang, posisi tarik
+perangkat lebih maju dari server yang dipulihkan, dan perangkat yang
+dipasang setelah waktu backup ditolak (*Server menolak token*). Data di
+perangkat tetap utuh, tetapi penjualan yang masuk server setelah waktu
+backup tidak ada di server. Untuk pindah VPS, hentikan server lama
+(`docker compose stop caddy server`) sebelum backup terakhir; langkahnya
+ada di [Buku Panduan Teknis](../panduan/README.md) Bab 19.4.
 
 ## Pembaruan versi
 
