@@ -11,6 +11,7 @@ import '../customers/customer_labels.dart' show formatLongDate;
 import 'archived_products_view_model.dart';
 import 'product_widgets.dart';
 import 'product_form_view.dart' show productErrorMessage;
+import '../core/app_dialog.dart';
 
 /// Dialog *Produk diarsipkan* (1.15, F1-07d). Hasil `true` bila ada produk
 /// yang dipulihkan.
@@ -18,9 +19,9 @@ Future<bool> showArchivedProducts(
   BuildContext context,
   CatalogRepository repository,
 ) async =>
-    await showFDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
         builder: (context, style) =>

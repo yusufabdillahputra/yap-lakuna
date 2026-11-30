@@ -11,6 +11,7 @@ import '../core/format.dart';
 import '../customers/customer_form_dialog.dart';
 import '../products/product_widgets.dart' show LoadFailedAlert;
 import 'cashier_view_model.dart';
+import '../core/app_dialog.dart';
 
 String _initials(String name) {
   final words = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
@@ -58,9 +59,9 @@ Future<void> pickCashierCustomer(
   final customers = vm.canAddCustomer
       ? CustomerFormScope.maybeOf(context)
       : null;
-  await showFDialog<void>(
+  await showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 440),
       builder: (context, style) =>

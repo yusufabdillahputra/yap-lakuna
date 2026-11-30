@@ -19,6 +19,7 @@ import '../products/product_widgets.dart';
 import 'access_log_tab.dart';
 import 'users_labels.dart';
 import 'users_view_model.dart';
+import '../core/app_dialog.dart';
 
 part 'staff_dialog.dart';
 part 'roles_matrix.dart';
@@ -111,9 +112,9 @@ class _UsersScreenState extends State<UsersScreen> {
       account: account,
       actor: widget.session.current,
     );
-    await showFDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 480),
         builder: (context, style) => ConstrainedBox(

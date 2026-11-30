@@ -19,6 +19,7 @@ import '../receipt/receipt_paper_view.dart';
 import 'history_labels.dart';
 import 'history_view.dart' show SaleStatusBadge;
 import 'history_view_model.dart';
+import '../core/app_dialog.dart';
 
 TextStyle _muted(BuildContext context) => context.theme.typography.body.xs
     .copyWith(color: context.theme.colors.mutedForeground);
@@ -631,9 +632,9 @@ Future<void> _void(
     if (approver == null || !context.mounted) return;
     approverId = approver.id;
   }
-  final reason = await showFDialog<String>(
+  final reason = await showAppDialog<String>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => SaleVoidDialog(
@@ -768,9 +769,9 @@ List<ReceiptLine> reprintLines(AppLocalizations l10n, HistoryViewModel vm) {
 }
 
 Future<void> _reprint(BuildContext context, HistoryViewModel vm) =>
-    showFDialog<void>(
+    showAppDialog<void>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 440),
         builder: (context, style) => _ReprintDialog(viewModel: vm),

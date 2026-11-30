@@ -27,6 +27,7 @@ import 'expense_categories_tab.dart';
 import '../../data/repositories/shifts_repository.dart';
 import 'shifts_tab.dart';
 import 'shifts_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Layar *Master data* (1.17, F1-09). Memiliki [MasterDataViewModel].
 class MasterDataScreen extends StatefulWidget {
@@ -399,9 +400,9 @@ Map<String, String> parentItems(String none, List<ProductCategory> options) {
 
 /// Konfirmasi hapus data master; `true` = hapus.
 Future<bool> _confirmDelete(BuildContext context, String name) async {
-  final ok = await showFDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 400),
       builder: (context, style) {
@@ -486,7 +487,7 @@ class _CategoriesTab extends StatelessWidget {
 
 /// Ponsel: form kategori di lembar bawah.
 void _openFormSheet(BuildContext context, MasterDataViewModel vm) {
-  showFSheet<void>(
+  showAppSheet<void>(
     context: context,
     side: .btt,
     builder: (sheetContext) => Container(
@@ -497,10 +498,8 @@ void _openFormSheet(BuildContext context, MasterDataViewModel vm) {
       ),
       child: SafeArea(
         top: false,
+        // Jarak keyboard sudah ditangani showAppSheet.
         child: SingleChildScrollView(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(sheetContext).bottom,
-          ),
           child: ListenableBuilder(
             listenable: vm,
             builder: (_, _) => _CategoryForm(

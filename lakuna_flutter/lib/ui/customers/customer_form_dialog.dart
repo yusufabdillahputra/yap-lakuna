@@ -11,6 +11,7 @@ import '../core/confirm_discard.dart';
 import '../core/format.dart';
 import 'customer_form_view_model.dart';
 import 'customer_labels.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog tambah/ubah pelanggan. Hasil = pelanggan tersimpan, `null` bila
 /// dibatalkan. [initialName] / [initialPhone] mengisi form pelanggan baru
@@ -21,14 +22,14 @@ Future<Customer?> showCustomerForm(
   Customer? customer,
   String initialName = '',
   String initialPhone = '',
-}) => showFDialog<Customer>(
+}) => showAppDialog<Customer>(
   context: context,
   // Menutupi menu samping agar isian tidak hilang karena pindah menu
   // (F1-13e).
   useRootNavigator: true,
   barrierDismissible: false,
   builder: (context, style, animation) => TapOutsideToPop(
-    child: FDialog(
+    child: AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
       builder: (context, style) => CustomerFormDialog(

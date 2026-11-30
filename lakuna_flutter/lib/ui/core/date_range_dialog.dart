@@ -4,6 +4,7 @@ import 'package:lakuna_domain/lakuna_domain.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../purchases/purchase_labels.dart' show formatCalendarDate;
+import 'app_dialog.dart';
 
 /// Dialog *Pilih rentang tanggal* (Laporan F1-16b, Riwayat F1-11c). Hasil =
 /// tanggal kalender (UTC tengah malam) yang lolos [reportRangeError], atau
@@ -14,9 +15,9 @@ Future<DateRange?> showDateRangeDialog(
   required DateRange initial,
   required DateTime today,
   required String keyPrefix,
-}) => showFDialog<DateRange>(
+}) => showAppDialog<DateRange>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
     builder: (context, style) =>

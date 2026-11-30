@@ -17,6 +17,7 @@ import '../customers/customer_import_view_model.dart' show ImportFileProblem;
 import '../reports/report_labels.dart' show qtyLabel;
 import 'product_form_view.dart' show productErrorMessage;
 import 'product_import_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog import produk (1.15, F1-07b). Hasil `true` bila ada import tersimpan.
 Future<bool> showProductImport(
@@ -27,9 +28,9 @@ Future<bool> showProductImport(
 }) async {
   // Hasil dari callback: dialog bisa ditutup lewat latar setelah tersimpan.
   var saved = false;
-  await showFDialog<void>(
+  await showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
       builder: (context, style) => ProductImportDialog(

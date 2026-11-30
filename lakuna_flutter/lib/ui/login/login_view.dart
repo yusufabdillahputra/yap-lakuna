@@ -11,6 +11,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../utils/result.dart';
 import '../core/breakpoints.dart';
 import 'login_view_model.dart';
+import '../core/keyboard_inset.dart';
 
 /// Layar 1.2 *Login & ganti kasir*. Memiliki [LoginViewModel] dan memuat
 /// daftar staf saat dibuka.
@@ -113,23 +114,25 @@ class LoginView extends StatelessWidget {
     final theme = context.theme;
     return ColoredBox(
       color: theme.colors.background,
-      child: SafeArea(
-        child: Focus(
-          autofocus: true,
-          onKeyEvent: _onKey,
-          child: ListenableBuilder(
-            listenable: Listenable.merge([
-              viewModel,
-              viewModel.load,
-              viewModel.submitPin,
-              viewModel.submitPassword,
-            ]),
-            builder: (context, _) => LayoutBuilder(
-              builder: (context, constraints) {
-                final mobile =
-                    LayoutSize.of(constraints.maxWidth) == LayoutSize.mobile;
-                return mobile ? _mobile(context) : _wide(context);
-              },
+      child: KeyboardInset(
+        child: SafeArea(
+          child: Focus(
+            autofocus: true,
+            onKeyEvent: _onKey,
+            child: ListenableBuilder(
+              listenable: Listenable.merge([
+                viewModel,
+                viewModel.load,
+                viewModel.submitPin,
+                viewModel.submitPassword,
+              ]),
+              builder: (context, _) => LayoutBuilder(
+                builder: (context, constraints) {
+                  final mobile =
+                      LayoutSize.of(constraints.maxWidth) == LayoutSize.mobile;
+                  return mobile ? _mobile(context) : _wide(context);
+                },
+              ),
             ),
           ),
         ),

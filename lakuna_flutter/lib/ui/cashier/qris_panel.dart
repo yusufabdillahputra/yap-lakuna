@@ -12,6 +12,7 @@ import '../core/format.dart';
 import 'cashier_view_model.dart';
 import 'payment_view.dart' show PaymentPanel, tabularFigures;
 import 'qris_approval.dart';
+import '../core/app_dialog.dart';
 
 /// Warna status tetap (sama di tema terang dan gelap) agar terbaca.
 const qrisAmber = Color(0xFFFEF3C6);
@@ -509,9 +510,9 @@ Future<bool?> showQrisPartDialog(
   required CashierQris qris,
   required Money amount,
   required bool needsApproval,
-}) => showFDialog<bool>(
+}) => showAppDialog<bool>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     builder: (context, style) {
       final l10n = AppLocalizations.of(context);

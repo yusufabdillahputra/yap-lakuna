@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 
+import 'app_dialog.dart';
+
 /// Foto (nota, faktur) layar penuh yang bisa diperbesar. Kunci widget:
 /// `<keyPrefix>-full` dan `<keyPrefix>-full-close`. [title] (mis. *Foto 2
 /// dari 3*) tampil di atas foto.
@@ -12,9 +14,9 @@ Future<void> showPhotoViewer(
   required String keyPrefix,
   required String closeLabel,
   String? title,
-}) => showFDialog<void>(
+}) => showAppDialog<void>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 900),
     builder: (context, style) => Padding(

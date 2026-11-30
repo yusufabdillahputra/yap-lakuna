@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
+import 'app_dialog.dart';
 
 /// Pilihan di dialog *Buang perubahan?*.
 enum _DiscardChoice { keep, discard, save }
@@ -22,12 +23,12 @@ Future<bool> confirmDiscardChanges(
   String? saveLabel,
 }) async {
   final l10n = AppLocalizations.of(context);
-  final result = await showFDialog<_DiscardChoice>(
+  final result = await showAppDialog<_DiscardChoice>(
     context: context,
     // Menutupi menu samping juga, agar ketukan menu kedua tidak membuka
     // dialog kedua.
     useRootNavigator: true,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => Padding(

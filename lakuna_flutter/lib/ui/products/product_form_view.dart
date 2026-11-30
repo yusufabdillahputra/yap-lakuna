@@ -18,6 +18,7 @@ import '../master/modifier_groups_tab.dart'
     show modifierDeltaLabel, modifierRuleLabel;
 import 'product_form_view_model.dart';
 import 'product_widgets.dart';
+import '../core/app_dialog.dart';
 
 /// Layar form produk 1.16 (F1-07): tambah ([productId] `null`) atau ubah.
 class ProductFormScreen extends StatefulWidget {
@@ -1613,9 +1614,9 @@ class _ArchiveSection extends StatelessWidget {
     final muted = context.theme.typography.body.sm.copyWith(
       color: context.theme.colors.mutedForeground,
     );
-    final ok = await showFDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         builder: (context, style) => SingleChildScrollView(

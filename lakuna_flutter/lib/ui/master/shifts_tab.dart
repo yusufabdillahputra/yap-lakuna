@@ -11,6 +11,7 @@ import '../core/confirm_discard.dart';
 import '../products/product_widgets.dart';
 import 'shift_labels.dart';
 import 'shifts_view_model.dart';
+import '../core/app_dialog.dart';
 
 TextStyle _muted(BuildContext context) => context.theme.typography.body.xs
     .copyWith(color: context.theme.colors.mutedForeground);
@@ -25,12 +26,12 @@ class ShiftsTab extends StatelessWidget {
     // Dikosongkan sebelum dialog dibangun agar tidak memberi tahu
     // pendengar saat framework sedang membangun.
     viewModel.save.clearResult();
-    return showFDialog<void>(
+    return showAppDialog<void>(
       context: context,
       useRootNavigator: true,
       barrierDismissible: false,
       builder: (context, style, animation) => TapOutsideToPop(
-        child: FDialog(
+        child: AppDialog(
           animation: animation,
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
           builder: (context, style) =>

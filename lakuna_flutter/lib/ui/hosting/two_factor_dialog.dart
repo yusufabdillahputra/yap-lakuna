@@ -12,6 +12,7 @@ import '../../utils/result.dart';
 import '../core/qr_image.dart';
 import 'hosting_texts.dart';
 import 'two_factor_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog atur verifikasi 2 langkah (F2-02 aturan 12–14). Hasil `true` bila
 /// status di server berubah.
@@ -21,10 +22,10 @@ Future<bool> showTwoFactorDialog(
   required SessionRepository session,
   required TwoFactorMode mode,
 }) async {
-  final changed = await showFDialog<bool>(
+  final changed = await showAppDialog<bool>(
     context: context,
     barrierDismissible: false,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 480),
       builder: (context, style) =>

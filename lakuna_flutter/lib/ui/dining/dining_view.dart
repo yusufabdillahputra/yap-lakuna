@@ -26,6 +26,7 @@ import '../receipt/receipt_paper_view.dart';
 import 'dining_view_model.dart';
 import 'kitchen_ticket.dart';
 import 'modifier_sheet.dart';
+import '../core/app_dialog.dart';
 
 /// Layar Meja & open bill (1.7 / 1.7e, F1-10). Memiliki [DiningViewModel].
 class DiningScreen extends StatefulWidget {
@@ -392,9 +393,9 @@ class _TicketListenerState extends State<_TicketListener> {
           ),
         );
       }
-      await showFDialog<void>(
+      await showAppDialog<void>(
         context: context,
-        builder: (context, style, animation) => FDialog(
+        builder: (context, style, animation) => AppDialog(
           animation: animation,
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
           builder: (context, style) =>
@@ -1875,9 +1876,9 @@ Future<void> _printBillDialog(BuildContext context, DiningViewModel vm) {
 }
 
 Future<T?> _showDialog<T>(BuildContext context, WidgetBuilder builder) =>
-    showFDialog<T>(
+    showAppDialog<T>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         builder: (context, style) => builder(context),
@@ -2386,9 +2387,9 @@ Future<void> _editBillDiscount(
 ) async {
   final l10n = AppLocalizations.of(context);
   final session = ApprovalScope.maybeOf(context);
-  final choice = await showFDialog<DiscountChoice>(
+  final choice = await showAppDialog<DiscountChoice>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => DiscountDialog(
@@ -2430,9 +2431,9 @@ Future<void> _editItemDiscount(
 ) async {
   final l10n = AppLocalizations.of(context);
   final session = ApprovalScope.maybeOf(context);
-  final choice = await showFDialog<DiscountChoice>(
+  final choice = await showAppDialog<DiscountChoice>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => DiscountDialog(
@@ -2566,9 +2567,9 @@ Future<void> _openMenu(
 ) {
   // Galat panel lama (mis. tidak ada item baru) tidak ikut ke lembar menu.
   vm.clearActionError();
-  return showFDialog<void>(
+  return showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 760),
       builder: (context, style) => _MenuSheet(viewModel: vm, bill: bill),

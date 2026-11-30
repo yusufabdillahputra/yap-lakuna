@@ -17,6 +17,7 @@ import '../receipt/printer_labels.dart';
 import 'barcode_label_view_model.dart';
 import 'product_form_view.dart' show productErrorMessage;
 import 'product_widgets.dart';
+import '../core/app_dialog.dart';
 
 /// Lebar minimum untuk daftar dan panel berdampingan.
 const barcodeLabelWideWidth = 960.0;
@@ -741,9 +742,9 @@ Future<void> generateLabelBarcodes(
   BarcodeLabelViewModel vm,
   List<LabelRow> rows,
 ) async {
-  final ok = await showFDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) {

@@ -75,3 +75,4 @@ Mengikuti modul yang ditautkan (lihat di atas).
 | Navigasi bawah mobile | 1.10 | v0.1.0 | - |
 | Kasir mobile | 1.11 / 1.11b | v0.6.0 | - |
 | Struk mobile (bagikan) | - | Cetak / simpan | Bagikan struk sebagai gambar (lihat F1-06) |
+| Keyboard & dialog di ponsel | - | v0.173.0 ([F1-20b](2026-11-30-f1-20b-keyboard-dialog-ponsel-design.md)) | - |

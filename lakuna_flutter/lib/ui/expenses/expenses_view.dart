@@ -22,6 +22,7 @@ import 'expense_form.dart';
 import 'expense_form_view_model.dart';
 import 'expense_labels.dart';
 import 'expenses_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Lebar minimum untuk daftar + form berdampingan (1.22).
 const expensesTwoPaneWidth = 1000.0;
@@ -177,9 +178,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
   }
 
   Future<void> _showFormDialog(ExpenseFormViewModel form) async {
-    await showFDialog<void>(
+    await showAppDialog<void>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
         builder: (context, style) => ConstrainedBox(

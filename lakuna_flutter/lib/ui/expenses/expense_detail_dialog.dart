@@ -15,6 +15,7 @@ import '../products/product_widgets.dart';
 import '../purchases/purchase_labels.dart' show formatCalendarDate;
 import 'expense_detail_view_model.dart';
 import 'expense_labels.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog *Rincian pengeluaran*. Hasil `true` bila pengeluaran dibatalkan.
 Future<bool> showExpenseDetail(
@@ -23,9 +24,9 @@ Future<bool> showExpenseDetail(
   UuidValue expenseId, {
   bool canUseDrawer = true,
 }) async =>
-    await showFDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
         builder: (context, style) => ExpenseDetailDialog(

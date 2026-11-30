@@ -15,6 +15,7 @@ import '../products/product_widgets.dart' show ChoicePill, PageHeader;
 import '../master/dining_tables_tab.dart' show diningSetupErrorMessage;
 import 'floor_canvas.dart';
 import 'floor_plan_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Pesan galat *Atur denah*.
 String floorErrorMessage(AppLocalizations l10n, Exception error) =>
@@ -270,9 +271,9 @@ class _Header extends StatelessWidget {
   Future<void> _addArea(BuildContext context) async {
     if (viewModel.dirty && !await confirmDiscard(context)) return;
     if (!context.mounted) return;
-    final name = await showFDialog<String>(
+    final name = await showAppDialog<String>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         builder: (context, style) => const _AreaNameDialog(),

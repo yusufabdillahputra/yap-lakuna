@@ -17,6 +17,7 @@ import '../cash_session/session_recap_content.dart';
 import '../receipt/printer_labels.dart';
 import '../receipt/receipt_content.dart' show receiptDate;
 import '../receipt/receipt_paper_view.dart';
+import '../core/app_dialog.dart';
 
 /// Memuat rekap sesi tertutup: `ReportsRepository.loadSessionRecap`
 /// (Laporan) atau `CashDrawerRepository.loadSessionRecap` (Sesi kasir).
@@ -218,9 +219,9 @@ Future<void> showSessionRecapDialog(
   required String? timezone,
   ReceiptSettingsRepository? receiptSettings,
   ReceiptPrinter? printer,
-}) => showFDialog<void>(
+}) => showAppDialog<void>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 460),
     // Builder ini bisa dipanggil ulang (tema, inset); view model dibuat

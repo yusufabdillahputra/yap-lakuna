@@ -14,6 +14,7 @@ import 'activation_view.dart';
 import 'hosting_texts.dart';
 import 'hosting_view_model.dart';
 import 'two_factor_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Bagian *Versi hosting* di Pengaturan (F2-01): kartu status, atau stepper
 /// aktivasi 2.1 saat *Aktifkan versi hosting* ditekan.
@@ -420,9 +421,9 @@ Future<void> showPairingCode(
   PairingCodeShare share, {
   String? timezone,
   DateTime Function() clock = DateTime.now,
-}) => showFDialog<void>(
+}) => showAppDialog<void>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 480),
     builder: (context, style) =>

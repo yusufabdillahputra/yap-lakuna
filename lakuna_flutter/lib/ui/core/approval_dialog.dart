@@ -9,6 +9,7 @@ import '../../data/repositories/repository_errors.dart';
 import '../../data/repositories/session_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../utils/result.dart';
+import 'app_dialog.dart';
 
 /// Menyediakan [SessionRepository] untuk dialog persetujuan di layar yang
 /// tombolnya jauh di dalam pohon widget (mis. *Batalkan bill* di Meja).
@@ -34,9 +35,9 @@ Future<StaffProfile?> requestApproval(
   required Permission permission,
   required String reason,
   bool Function(StaffProfile staff)? eligible,
-}) => showFDialog<StaffProfile>(
+}) => showAppDialog<StaffProfile>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
     builder: (context, style) => ApprovalDialog(

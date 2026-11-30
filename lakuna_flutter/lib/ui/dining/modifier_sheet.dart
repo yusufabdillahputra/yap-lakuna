@@ -12,6 +12,7 @@ import '../master/modifier_groups_tab.dart'
     show modifierDeltaLabel, modifierRuleLabel;
 import 'dining_view_model.dart' show BillItemInput;
 import 'modifier_pick.dart';
+import '../core/app_dialog.dart';
 
 /// Sheet 1.8 *Pilih modifier*: mengembalikan item untuk bill, atau `null`
 /// bila dibatalkan. [note] = catatan yang sudah diketik di lembar menu.
@@ -20,9 +21,9 @@ Future<BillItemInput?> showModifierSheet(
   required SaleOption option,
   required List<ModifierGroupDetail> groups,
   String note = '',
-}) => showFDialog<BillItemInput>(
+}) => showAppDialog<BillItemInput>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
     builder: (context, style) =>
