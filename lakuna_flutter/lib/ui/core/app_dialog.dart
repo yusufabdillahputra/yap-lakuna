@@ -70,43 +70,84 @@ class AppDialog extends StatelessWidget {
   }
 }
 
-/// Isi dialog ditata setinggi ruang tanpa keyboard (tinggi keyboard
-/// ditambahkan kembali) dan digulir bila ruang di atas keyboard lebih
-/// pendek. Isi
-/// berbentuk `Column` biasa maupun `Column` dengan `Flexible` sama-sama
-/// mendapat tinggi terbatas, jadi keduanya tetap jalan.
+/// Isi dialog ditata setinggi ruang tanpa keyboard dan digulir bila ruang
+/// di atas keyboard lebih pendek. Isi berbentuk `Column` biasa maupun
+/// `Column` dengan `Flexible` sama-sama mendapat tinggi terbatas, jadi
+/// keduanya tetap jalan.
+///
+/// Tinggi tanpa keyboard diingat saat keyboard tertutup, bukan dihitung
+/// dari tinggi keyboard: di dalam menu ponsel kerangka halaman hanya
+/// kehilangan `keyboard - navigasi bawah`, jadi menambah tinggi keyboard
+/// penuh membuat isi terlalu tinggi.
+///
+/// Keyboard dibaca langsung dari jendela (di dalam menu `AppShell` dan
+/// `FDialog` menghapus viewInsets dari MediaQuery) dan setiap perubahannya
+/// membangun ulang widget ini, supaya tidak ada nilai basi saat keyboard
+/// ditutup bertahap.
 ///
 /// Struktur pohon selalu sama dengan atau tanpa keyboard: mengganti
 /// pembungkus di sekitar isian membuat fokus isian hilang.
-class _KeyboardScroll extends StatelessWidget {
+class _KeyboardScroll extends StatefulWidget {
   const _KeyboardScroll({required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      // Tinggi keyboard dari jendela langsung: di dalam menu, kerangka
-      // halaman sudah menghapus viewInsets dari MediaQuery (AppShell),
-      // dan FDialog menghapusnya untuk isi. Builder ini berjalan ulang
-      // setiap ruang dialog berubah karena keyboard.
-      final view = View.of(context);
-      final keyboard = view.viewInsets.bottom / view.devicePixelRatio;
-      final height = constraints.hasBoundedHeight
-          ? constraints.maxHeight + keyboard
-          : double.infinity;
-      return SingleChildScrollView(
-        key: const ValueKey('app-dialog-scroll'),
-        primary: false,
-        // Tanpa keyboard tidak ada yang digulir; jangan memotong isi.
-        clipBehavior: keyboard > 0 ? Clip.hardEdge : Clip.none,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: height),
-          child: child,
-        ),
-      );
-    },
-  );
+  State<_KeyboardScroll> createState() => _KeyboardScrollState();
+}
+
+class _KeyboardScrollState extends State<_KeyboardScroll>
+    with WidgetsBindingObserver {
+  /// Tinggi ruang dialog terakhir saat keyboard tertutup.
+  double? _restHeight;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeMetrics() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final view = View.of(context);
+    final keyboard = view.viewInsets.bottom / view.devicePixelRatio;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double height;
+        if (!constraints.hasBoundedHeight) {
+          height = double.infinity;
+        } else if (keyboard <= 0) {
+          height = _restHeight = constraints.maxHeight;
+        } else {
+          // Dibuka saat keyboard sudah tampil: perkiraan dari tinggi
+          // keyboard (paling banyak sedikit lebih tinggi, tetap digulir).
+          final rest = _restHeight ?? constraints.maxHeight + keyboard;
+          height = rest > constraints.maxHeight ? rest : constraints.maxHeight;
+        }
+        return SingleChildScrollView(
+          key: const ValueKey('app-dialog-scroll'),
+          primary: false,
+          // Tanpa keyboard tidak ada yang digulir; jangan memotong isi.
+          clipBehavior: keyboard > 0 ? Clip.hardEdge : Clip.none,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: height),
+            child: widget.child,
+          ),
+        );
+      },
+    );
+  }
 }
 
 /// Lembar bawah/samping bersama Lakuna, pengganti [showFSheet].

@@ -171,7 +171,7 @@ class AppShell extends StatelessWidget {
                     ),
                 ],
               ),
-              child: _body(context, child, bottomBar: true),
+              child: _ShellBody(bottomBar: true, child: child),
             );
           }
           return FScaffold(
@@ -185,28 +185,12 @@ class AppShell extends StatelessWidget {
               compact: size == LayoutSize.tablet,
               isSelected: _isSelected,
             ),
-            child: _body(context, child, bottomBar: false),
+            child: _ShellBody(bottomBar: false, child: child),
           );
         },
       ),
     );
   }
-
-  /// Isi halaman di dalam [FScaffold]. FScaffold sudah mengecilkan isi
-  /// setinggi keyboard, jadi viewInsets dihapus agar dialog dan lembar di
-  /// navigator menu tidak menyisihkan keyboard untuk kedua kalinya (dialog
-  /// terjepit dan ketarik ke atas). Jarak status bar sudah dipakai header,
-  /// dan jarak bawah dipakai navigasi bawah di ponsel.
-  static Widget _body(
-    BuildContext context,
-    Widget child, {
-    required bool bottomBar,
-  }) => MediaQuery(
-    data: MediaQuery.of(context)
-        .removeViewInsets(removeBottom: true)
-        .removePadding(removeTop: true, removeBottom: bottomBar),
-    child: child,
-  );
 
   /// Lembar *Lainnya* (mobile): menu yang tidak muat di navigasi bawah.
   void _showMore(BuildContext context, List<MenuGroup> groups) {
@@ -482,4 +466,28 @@ class _Sidebar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Isi halaman di dalam [FScaffold]. FScaffold sudah mengecilkan isi
+/// setinggi keyboard, jadi viewInsets dihapus agar dialog dan lembar di
+/// navigator menu tidak menyisihkan keyboard untuk kedua kalinya (dialog
+/// terjepit dan ketarik ke atas). Jarak status bar sudah dipakai header,
+/// dan jarak bawah dipakai navigasi bawah di ponsel.
+///
+/// Widget tersendiri agar perubahan MediaQuery (mis. keyboard per frame)
+/// hanya membangun ulang bagian ini, bukan header dan menu.
+class _ShellBody extends StatelessWidget {
+  const _ShellBody({required this.bottomBar, required this.child});
+
+  /// Ponsel: navigasi bawah memakai jarak bawah.
+  final bool bottomBar;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery(
+    data: MediaQuery.of(context)
+        .removeViewInsets(removeBottom: true)
+        .removePadding(removeTop: true, removeBottom: bottomBar),
+    child: child,
+  );
 }

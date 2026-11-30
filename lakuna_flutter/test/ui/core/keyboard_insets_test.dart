@@ -187,6 +187,66 @@ void main() {
       _expectAboveKeyboard(tester, _input('t-0'));
     });
 
+    testWidgets(
+      'keyboard dibuka lalu ditutup bertahap: dialog kembali seperti semula',
+      (tester) async {
+        // Dialog di navigator menu (di bawah header, di atas navigasi
+        // bawah); Android menggerakkan keyboard per frame.
+        await _openDialog(
+          tester,
+          (context) => Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                _field(0),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (var i = 0; i < 40; i++) Text('Baris $i'),
+                    ],
+                  ),
+                ),
+                FButton(
+                  key: const ValueKey('t-save'),
+                  onPress: () {},
+                  child: const Text('Simpan'),
+                ),
+              ],
+            ),
+          ),
+        );
+        final save = find.byKey(const ValueKey('t-save'));
+        final before = tester.getRect(save);
+        await _focus(tester, 't-0');
+        for (var kb = 10.0; kb <= _keyboard; kb += 10) {
+          tester.view.viewInsets = FakeViewPadding(bottom: kb);
+          await tester.pump();
+        }
+        await tester.pumpAndSettle();
+        _expectAboveKeyboard(tester, _input('t-0'));
+        for (var kb = _keyboard - 10; kb >= 0; kb -= 10) {
+          tester.view.viewInsets = FakeViewPadding(bottom: kb);
+          await tester.pump();
+        }
+        await tester.pumpAndSettle();
+        _expectNoOverflow(tester);
+        final scroll = tester.state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byKey(const ValueKey('app-dialog-scroll')),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        expect(scroll.position.maxScrollExtent, 0);
+        expect(tester.getRect(save), before);
+      },
+    );
+
     testWidgets('dialog pendek utuh di atas keyboard, di bawah status bar', (
       tester,
     ) async {

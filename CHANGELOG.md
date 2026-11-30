@@ -14,7 +14,23 @@ menutupi form**, dan **dialog tidak lagi ketarik ke atas lalu terpotong**
 saat keyboard muncul. Ditemukan pemilik saat menguji versi mobile: PIN di
 setup pertama tertutup keyboard, dan banyak dialog terpotong. Semua dialog
 (57) dan lembar bawah kini lewat satu komponen bersama, jadi perbaikannya
-berlaku di semua layar. Tampilan desktop dan tablet tidak berubah.
+berlaku di semua layar. Tanpa keyboard, tampilan desktop dan tablet tidak
+berubah. Rilis ini juga membawa **Buku Panduan Teknis Lakuna** (PDF +
+DOCX) yang digabung ke `main` setelah v0.172.0.
+
+### Ditambahkan
+
+- **Buku Panduan Teknis Lakuna** (`docs/panduan/`, PDF 54 halaman dan
+  DOCX) untuk pembaca teknis pemula: ringkasan memakai aplikasi (setup
+  toko, kasir, F&B, produk, stok, laporan, backup) dan setup server di VPS
+  langkah demi langkah dengan contoh IDCloudhost dan Hostinger: SSH,
+  keamanan dasar (user non-root, SSH key, `ufw`, `fail2ban`, pembaruan
+  otomatis, swap), Docker, DNS, menjalankan paket deploy, aktivasi dan
+  menambah perangkat, versi web, object storage, backup ke luar VPS,
+  pindah VPS, pembaruan dan kembali ke versi lama, perawatan rutin, alur
+  diagnosis, serta lampiran perintah, isi `.env`, dan daftar yang belum
+  tersedia. Sumbernya Markdown, dibangun dengan
+  `python3 docs/panduan/alat/build.py` (pandoc + Chromium).
 
 ### Diperbaiki
 
@@ -38,7 +54,10 @@ berlaku di semua layar. Tampilan desktop dan tablet tidak berubah.
 - **Isi dialog tinggi terpotong saat keyboard terbuka.** Isi dialog kini
   ditata setinggi ruang tanpa keyboard lalu bisa digulir; isian yang sedang
   diketik otomatis digulir ke tampilan. Dialog pendek tetap utuh di atas
-  keyboard.
+  keyboard. Setelah keyboard ditutup, dialog kembali persis seperti
+  semula (juga bila keyboard ditutup bertahap per frame seperti di
+  Android 11+). Di tablet dengan keyboard layar, dialog kini juga digulir
+  alih-alih dikecilkan.
 - **Lembar kategori produk di ponsel** (Master data) naik ke bawah header
   dan bagian bawahnya terpotong karena jarak keyboard ditambahkan dua kali.
   Lembar bawah kini dibatasi ke ruang antara status bar dan keyboard.
@@ -51,20 +70,6 @@ berlaku di semua layar. Tampilan desktop dan tablet tidak berubah.
   ditandai sebagai jalan terakhir dan pindah VPS menghentikan server lama
   sebelum backup terakhir.
 
-### Ditambahkan
-
-- **Buku Panduan Teknis Lakuna** (`docs/panduan/`, PDF 54 halaman dan
-  DOCX) untuk pembaca teknis pemula: ringkasan memakai aplikasi (setup
-  toko, kasir, F&B, produk, stok, laporan, backup) dan setup server di VPS
-  langkah demi langkah dengan contoh IDCloudhost dan Hostinger: SSH,
-  keamanan dasar (user non-root, SSH key, `ufw`, `fail2ban`, pembaruan
-  otomatis, swap), Docker, DNS, menjalankan paket deploy, aktivasi dan
-  menambah perangkat, versi web, object storage, backup ke luar VPS,
-  pindah VPS, pembaruan dan kembali ke versi lama, perawatan rutin, alur
-  diagnosis, serta lampiran perintah, isi `.env`, dan daftar yang belum
-  tersedia. Sumbernya Markdown, dibangun dengan
-  `python3 docs/panduan/alat/build.py` (pandoc + Chromium).
-
 ### Catatan teknis
 
 - Komponen bersama baru `lib/ui/core/app_dialog.dart`: `showAppDialog`,
@@ -72,20 +77,30 @@ berlaku di semua layar. Tampilan desktop dan tablet tidak berubah.
   `showAppSheet`. `AppDialog` = `SafeArea` + jarak keyboard tanpa animasi
   (bukan `AnimatedPadding` `FDialog`, supaya isian berfokus digulir ke
   tampilan pada frame yang sama) + isi di dalam `SingleChildScrollView`
-  dengan tinggi maksimum = ruang dialog + tinggi keyboard (dibaca dari
-  `View`). Struktur pohon sama dengan atau tanpa keyboard agar fokus isian
+  dengan tinggi maksimum = tinggi ruang dialog terakhir saat keyboard
+  tertutup. Keyboard dibaca dari `View` dan setiap perubahan metrik
+  membangun ulang isi (`WidgetsBindingObserver`). Struktur pohon sama dengan atau tanpa keyboard agar fokus isian
   tidak hilang. Tes `app_dialog_usage_test.dart` menolak `FDialog(`,
   `showFDialog`, dan `showFSheet` di luar berkas itu.
+- Ditemukan saat review: versi pertama menambah tinggi keyboard penuh dan
+  hanya membaca keyboard saat ukuran dialog berubah. Di menu ponsel,
+  kerangka halaman berhenti mengecil begitu keyboard lebih pendek dari
+  navigasi bawah, jadi saat keyboard ditutup bertahap tinggi keyboard
+  terakhir (±60 px) tertinggal dan tombol *Simpan* dialog daftar turun di
+  bawah area terlihat. Kini tinggi tanpa keyboard diingat dan keyboard
+  dibaca reaktif.
 - `AppShell` menghapus `viewInsets` bawah, jarak atas (dipakai header),
   dan jarak bawah di ponsel (dipakai navigasi bawah) dari `MediaQuery`
-  isi halaman. Penyebab utama dialog terjepit: `FScaffold` mengecilkan isi
+  isi halaman lewat widget `_ShellBody` (hanya bagian itu yang dibangun
+  ulang per frame keyboard). Penyebab utama dialog terjepit: `FScaffold` mengecilkan isi
   untuk keyboard tetapi tetap meneruskan `viewInsets` ke navigator menu.
 - `KeyboardInset` (`lib/ui/core/keyboard_inset.dart`) untuk layar penuh di
   luar `FScaffold`, setara `resizeToAvoidBottomInset`.
 - Tes baru `test/ui/core/keyboard_insets_test.dart` (ponsel 360×640,
   status bar 32 px, keyboard 300 px): setup, login, form tinggi, dialog
-  daftar `Flexible`, dialog pendek, dialog setinggi layar, form pelanggan,
-  dialog shift, lembar kategori. Semua gagal sebelum perbaikan. Regresi:
+  daftar `Flexible`, dialog pendek, dialog setinggi layar, keyboard dibuka
+  dan ditutup bertahap di navigator menu, form pelanggan, dialog shift,
+  lembar kategori. Semua gagal sebelum perbaikan. Regresi:
   di 1280×800 dan 820×1180 posisi dan ukuran dialog sama dengan `FDialog`;
   tangkapan layar desktop dialog shift identik piksel per piksel dengan
   v0.172.0.

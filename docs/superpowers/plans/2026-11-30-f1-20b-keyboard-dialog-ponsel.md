@@ -22,7 +22,10 @@ Rilis: v0.173.0.
   login web, sesi web berakhir.
 - [x] Setup ponsel: judul ikut digulir; label tombol dibungkus `Flexible`.
 - [x] Regresi desktop/tablet: posisi & ukuran dialog sama dengan `FDialog`.
-- [ ] `dart format`, `flutter analyze --fatal-infos`, semua tes.
-- [ ] Tangkapan layar simulasi keyboard ponsel (sebelum/sesudah) + desktop.
-- [ ] Review kode (subagent), perbaiki temuan.
-- [ ] Versi 0.173.0+176, CHANGELOG, spec + README.
+- [x] `dart format`, `flutter analyze --fatal-infos`, semua tes.
+- [x] Tangkapan layar simulasi keyboard ponsel (sebelum/sesudah) + desktop.
+- [x] Review kode (subagent), perbaiki temuan.
+- [x] Versi 0.173.0+176, CHANGELOG, spec + README.
+- [x] Perbaiki temuan review: tinggi tanpa keyboard diingat + keyboard
+  dibaca reaktif (`WidgetsBindingObserver`), tes buka/tutup bertahap;
+  `_ShellBody` terpisah; dokumen dirapikan.

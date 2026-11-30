@@ -45,8 +45,10 @@
    - menyisihkan keyboard sendiri tanpa animasi (bukan `AnimatedPadding`
      `FDialog`), supaya isian berfokus digulir ke tampilan pada frame yang
      sama dengan perubahan keyboard;
-   - isi ditata setinggi ruang **tanpa keyboard** (tinggi keyboard dibaca
-     dari jendela dan ditambahkan kembali) di dalam gulir. Dialog pendek
+   - isi ditata setinggi ruang **tanpa keyboard** (tinggi ruang terakhir
+     saat keyboard tertutup diingat; keyboard dibaca reaktif dari jendela)
+     di dalam gulir. Setelah keyboard ditutup, termasuk bertahap per frame,
+     dialog kembali persis seperti semula. Dialog pendek
      tetap utuh di atas keyboard; dialog tinggi bisa digulir dan isian
      berfokus otomatis terlihat. `Column` biasa maupun `Column` dengan
      `Flexible` tetap mendapat tinggi terbatas;
@@ -77,8 +79,12 @@
 - `AppDialog`: form tinggi tanpa gulir (isian, judul, *Simpan* terjangkau,
   tanpa luapan), dialog daftar dengan `Flexible`, dialog pendek utuh di
   atas keyboard, dialog setinggi layar di bawah status bar;
-- dialog nyata: form pelanggan (navigator utama), dialog shift (navigator
-  menu), lembar kategori produk.
+- keyboard dibuka lalu ditutup bertahap (per 10 px) untuk dialog daftar di
+  navigator menu: tombol *Simpan* kembali ke posisi semula, tidak ada sisa
+  gulir;
+- dialog nyata: form pelanggan dan dialog shift (keduanya navigator utama),
+  lembar kategori produk. Dialog di navigator menu diuji lewat dialog uji
+  `_openDialog`.
 - Regresi: di 1280×800 dan 820×1180 posisi dan ukuran `AppDialog` sama
   dengan `FDialog`.
 
@@ -95,4 +101,6 @@
 | Lembar bawah di atas keyboard | — | Rilis v0.173.0 | — |
 | Dialog yang sudah meluap **tanpa** keyboard di ponsel sangat pendek | — | Belum | Di luar laporan ini; `AppDialog` tetap memberi tinggi ruang tanpa keyboard. Belum ditemukan dialog seperti itu di 360×640. |
 | Dialog ponsel menutupi layar penuh | — | Tidak dipakai | Dicoba (navigator utama di ponsel): ruang di atas keyboard +±60 px, tetapi mengubah perilaku F1-15c (navigasi bawah saat dialog form terbuka bertanya dulu) dan 3 tes alur gagal. Dialog di menu tetap di area halaman dan digulir. |
+| Dialog daftar saat keyboard terbuka: dua area gulir | — | Diterima | Daftar di dalam dialog menggulir sendiri; tombol bawah dicapai dengan menggeser judul/isian. Jauh lebih baik dari dialog 0 px sebelumnya. |
+| Setup di ponsel mendatar (lebar ≥ 600) | — | Belum | Tata letak lebar (judul & tombol tetap) sudah meluap ±100 px tanpa keyboard sebelum perubahan ini; dengan keyboard ruang isian habis. Perlu judul ikut digulir juga di tata letak lebar, tanpa memilih tata letak dari tinggi layar (keyboard akan menukar pohon dan fokus hilang). |
 | Uji di perangkat Android sungguhan | — | Menunggu pemilik | Cloud hanya bisa uji widget + tangkapan layar simulasi keyboard. |
