@@ -8,6 +8,7 @@ import '../core/approval_dialog.dart';
 import '../core/format.dart';
 import '../receipt/receipt_content.dart' show percentLabel;
 import 'cashier_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Hasil dialog diskon: [discount] `null` = hapus diskon.
 typedef DiscountChoice = ({ManualDiscount? discount});
@@ -43,9 +44,9 @@ Future<void> editCashierDiscount(
   final session = ApprovalScope.maybeOf(context);
   final line = index == null ? null : vm.lines[index];
   final base = line?.priced.lineTotal ?? vm.linesNet;
-  final choice = await showFDialog<DiscountChoice>(
+  final choice = await showAppDialog<DiscountChoice>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => DiscountDialog(

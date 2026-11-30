@@ -22,6 +22,7 @@ import 'supplier_labels.dart';
 import '../customers/debt_payment_void_dialog.dart';
 import 'supplier_panel_view_model.dart';
 import 'supplier_purchases_dialog.dart';
+import '../core/app_dialog.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
@@ -153,9 +154,9 @@ class SupplierPanel extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final name = viewModel.detail?.supplier.name ?? '';
-    final ok = await showFDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 400),
         builder: (context, style) => Padding(
@@ -944,9 +945,9 @@ class _Payments extends StatelessWidget {
       Ok(:final value) => value,
       Error() => null,
     };
-    await showFDialog<void>(
+    await showAppDialog<void>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
         builder: (context, style) =>

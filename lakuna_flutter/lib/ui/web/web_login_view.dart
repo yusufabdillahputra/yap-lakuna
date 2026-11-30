@@ -16,6 +16,7 @@ import '../hosting/hosting_texts.dart';
 import 'web_join_view.dart';
 import 'web_login_view_model.dart';
 import 'web_password_reset_view.dart';
+import '../core/keyboard_inset.dart';
 
 /// Build web lepas (tidak disajikan server toko): layar masuk menampilkan
 /// isian *Alamat server*. Build dari paket VPS memakai asal halaman.
@@ -197,66 +198,68 @@ class _Layout extends StatelessWidget {
     final theme = context.theme;
     return ColoredBox(
       color: theme.colors.background,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final wide = constraints.maxWidth >= _twoColumnWidth;
-          final right = SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: Column(
-                    key: const ValueKey('web-login-form'),
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 16,
-                    children: [
-                      form,
-                      _LanguagePicker(onLocale: onLocale),
-                    ],
+      child: KeyboardInset(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = constraints.maxWidth >= _twoColumnWidth;
+            final right = SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Column(
+                      key: const ValueKey('web-login-form'),
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 16,
+                      children: [
+                        form,
+                        _LanguagePicker(onLocale: onLocale),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          );
-          if (wide) {
-            // Tablet sempit: kolom formulir lebih lebar dari kolom Sky.
-            final compact = constraints.maxWidth < 960;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  flex: compact ? 2 : 1,
-                  child: _Hero(wide: true, compact: compact),
-                ),
-                Expanded(flex: compact ? 3 : 1, child: right),
-              ],
             );
-          }
-          return SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const _Hero(wide: false, compact: true),
-                // Kolom kanan sudah bisa digulir sendiri di layar lebar;
-                // di sini halaman yang digulir.
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    key: const ValueKey('web-login-form'),
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 16,
-                    children: [
-                      form,
-                      _LanguagePicker(onLocale: onLocale),
-                    ],
+            if (wide) {
+              // Tablet sempit: kolom formulir lebih lebar dari kolom Sky.
+              final compact = constraints.maxWidth < 960;
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: compact ? 2 : 1,
+                    child: _Hero(wide: true, compact: compact),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                  Expanded(flex: compact ? 3 : 1, child: right),
+                ],
+              );
+            }
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const _Hero(wide: false, compact: true),
+                  // Kolom kanan sudah bisa digulir sendiri di layar lebar;
+                  // di sini halaman yang digulir.
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      key: const ValueKey('web-login-form'),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 16,
+                      children: [
+                        form,
+                        _LanguagePicker(onLocale: onLocale),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -24,6 +24,7 @@ import '../products/product_widgets.dart';
 import '../reports/report_labels.dart' show moneyLabel;
 import 'stock_print.dart';
 import 'stock_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Layar *Stok* (1.18, F1-08). Memiliki [StockViewModel] dan memuat stok
 /// lokasi bawaan saat dibuka.
@@ -249,9 +250,9 @@ class _StockScreenState extends State<StockScreen>
   Future<_DraftChoice?> _askDraft(
     List<RestockDraft> drafts,
     PurchaseRestock r,
-  ) => showFDialog<_DraftChoice>(
+  ) => showAppDialog<_DraftChoice>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) {

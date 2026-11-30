@@ -10,6 +10,7 @@ import '../core/confirm_discard.dart';
 import '../expenses/expense_labels.dart';
 import '../products/product_widgets.dart';
 import '../expenses/expense_categories_view_model.dart';
+import '../core/app_dialog.dart';
 
 TextStyle _muted(BuildContext context) => context.theme.typography.body.xs
     .copyWith(color: context.theme.colors.mutedForeground);
@@ -24,14 +25,14 @@ class ExpenseCategoriesTab extends StatelessWidget {
     // Dikosongkan sebelum dialog dibangun (bukan di initState) agar tidak
     // memberi tahu pendengar saat framework sedang membangun.
     viewModel.save.clearResult();
-    return showFDialog<void>(
+    return showAppDialog<void>(
       context: context,
       // Menutupi menu samping; ketukan di luar / Esc bertanya dulu
       // (F1-09b).
       useRootNavigator: true,
       barrierDismissible: false,
       builder: (context, style, animation) => TapOutsideToPop(
-        child: FDialog(
+        child: AppDialog(
           animation: animation,
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
           builder: (context, style) =>

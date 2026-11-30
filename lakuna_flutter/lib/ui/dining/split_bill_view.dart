@@ -20,6 +20,7 @@ import '../receipt/receipt_content.dart'
 import '../cashier/qris_approval.dart';
 import '../core/approval_dialog.dart';
 import 'split_bill_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Pesan galat aksi split bill.
 String splitErrorMessage(
@@ -118,9 +119,9 @@ class _SplitBillScreenState extends State<SplitBillScreen> {
       return;
     }
     final l10n = AppLocalizations.of(context);
-    await showFDialog<void>(
+    await showAppDialog<void>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         builder: (context, style) => Padding(

@@ -13,6 +13,7 @@ import '../core/confirm_discard.dart';
 import '../core/format.dart';
 import '../products/product_widgets.dart';
 import 'modifier_groups_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Label aturan grup: "Wajib · pilih 1", "Wajib · pilih 1–2",
 /// "Opsional · maks 2".
@@ -62,14 +63,14 @@ class ModifierGroupsTab extends StatelessWidget {
   final ModifierGroupsViewModel viewModel;
 
   Future<void> _edit(BuildContext context, {ModifierGroupDetail? group}) =>
-      showFDialog<void>(
+      showAppDialog<void>(
         context: context,
         // Menutupi menu samping; ketukan di luar / Esc bertanya dulu
         // (F1-09b).
         useRootNavigator: true,
         barrierDismissible: false,
         builder: (context, style, animation) => TapOutsideToPop(
-          child: FDialog(
+          child: AppDialog(
             animation: animation,
             constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
             builder: (context, style) =>
@@ -79,9 +80,9 @@ class ModifierGroupsTab extends StatelessWidget {
       );
 
   Future<void> _delete(BuildContext context, ModifierGroupDetail g) async {
-    final ok = await showFDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 400),
         builder: (context, style) {

@@ -9,6 +9,7 @@ import '../../utils/result.dart';
 import '../core/format.dart';
 import '../products/product_widgets.dart' show LoadFailedAlert;
 import 'cashier_view_model.dart';
+import '../core/app_dialog.dart';
 
 // Nota tersimpan Kasir retail (F1-04d, 1.4b): dialog *Simpan nota* dan
 // daftar *Nota tersimpan* (lanjutkan / hapus).
@@ -17,9 +18,9 @@ import 'cashier_view_model.dart';
 Future<void> parkCashierSale(BuildContext context, CashierViewModel vm) async {
   if (!vm.canPark) return;
   vm.park.clearResult();
-  await showFDialog<void>(
+  await showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => ParkDialog(viewModel: vm),
@@ -163,9 +164,9 @@ Future<void> showParkedSales(BuildContext context, CashierViewModel vm) async {
   vm.resumeParked.clearResult();
   vm.deleteParked.clearResult();
   vm.parked.execute();
-  await showFDialog<void>(
+  await showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 480),
       builder: (context, style) => ParkedSalesList(viewModel: vm),
@@ -191,9 +192,9 @@ class ParkedSalesList extends StatelessWidget {
 
   Future<void> _delete(BuildContext context, ParkedSaleRow row) async {
     final l10n = AppLocalizations.of(context);
-    final ok = await showFDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 400),
         builder: (context, style) {

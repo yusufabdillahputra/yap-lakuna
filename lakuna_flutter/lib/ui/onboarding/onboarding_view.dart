@@ -23,6 +23,7 @@ import 'onboarding_view_model.dart';
 import 'setup_restore_dialog.dart';
 import '../hosting/join_view.dart';
 import '../../data/repositories/hosting_repository.dart';
+import '../core/keyboard_inset.dart';
 
 /// Layar 1.1 Setup toko pertama. Memiliki [OnboardingViewModel] sendiri
 /// agar isian tidak hilang saat router membangun ulang rute.
@@ -119,29 +120,35 @@ class OnboardingView extends StatelessWidget {
     final theme = context.theme;
     return ColoredBox(
       color: theme.colors.background,
-      child: SafeArea(
-        child: ListenableBuilder(
-          listenable: Listenable.merge([viewModel, viewModel.finish, settings]),
-          builder: (context, _) => LayoutBuilder(
-            builder: (context, constraints) {
-              final mobile =
-                  LayoutSize.of(constraints.maxWidth) == LayoutSize.mobile;
-              final main = _MainArea(
-                viewModel: viewModel,
-                settings: settings,
-                mobile: mobile,
-                onRestore: onRestore,
-                onJoin: onJoin,
-              );
-              if (mobile) return main;
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _SidePanel(viewModel: viewModel),
-                  Expanded(child: main),
-                ],
-              );
-            },
+      child: KeyboardInset(
+        child: SafeArea(
+          child: ListenableBuilder(
+            listenable: Listenable.merge([
+              viewModel,
+              viewModel.finish,
+              settings,
+            ]),
+            builder: (context, _) => LayoutBuilder(
+              builder: (context, constraints) {
+                final mobile =
+                    LayoutSize.of(constraints.maxWidth) == LayoutSize.mobile;
+                final main = _MainArea(
+                  viewModel: viewModel,
+                  settings: settings,
+                  mobile: mobile,
+                  onRestore: onRestore,
+                  onJoin: onJoin,
+                );
+                if (mobile) return main;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _SidePanel(viewModel: viewModel),
+                    Expanded(child: main),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -312,86 +319,115 @@ class _MainArea extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = context.theme;
     final padding = mobile ? 16.0 : 40.0;
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.onboardingStepOf(
+                  viewModel.stepNumber,
+                  viewModel.stepCount,
+                ),
+                style: theme.typography.body.sm.copyWith(
+                  color: theme.colors.mutedForeground,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            _LanguageToggle(settings: settings),
+          ],
+        ),
+        if (mobile)
+          FDeterminateProgress(
+            value: viewModel.stepNumber / viewModel.stepCount,
+          ),
+        Text(
+          _stepTitle(l10n, viewModel.step),
+          style:
+              (mobile
+                      ? theme.typography.display.xl
+                      : theme.typography.display.xl3)
+                  .copyWith(fontWeight: FontWeight.w700),
+        ),
+      ],
+    );
+    final body = Align(
+      alignment: Alignment.topLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 760),
+        child: switch (viewModel.step) {
+          OnboardingStep.languageTheme => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 24,
+            children: [
+              // Backup terakhir gagal dibuka: data lama (perangkat
+              // kosong) dikembalikan, jadi wizard tampil lagi.
+              if (AppRestart.maybeOf(context)?.restoreFailed ?? false)
+                FAlert(
+                  key: const ValueKey('onboarding-restore-failed'),
+                  variant: .destructive,
+                  icon: const Icon(TablerIcons.alertTriangle),
+                  title: Text(l10n.homeRestoreFailedTitle),
+                  subtitle: Text(l10n.homeRestoreFailedBody),
+                ),
+              AppearanceTiles(viewModel: settings),
+              if (onRestore case final restore?) _RestoreCard(onPress: restore),
+              if (onJoin case final join?) _JoinCard(onPress: join),
+            ],
+          ),
+          OnboardingStep.business => _BusinessStep(
+            viewModel: viewModel,
+          ),
+          OnboardingStep.owner => _OwnerStep(viewModel: viewModel),
+          OnboardingStep.summary => _SummaryStep(viewModel: viewModel),
+        },
+      ),
+    );
+    final footer = _Footer(
+      viewModel: viewModel,
+      padding: padding,
+      mobile: mobile,
+    );
+    // Ponsel: judul ikut digulir agar isian dan tombol tetap muat di atas
+    // keyboard (layar 640 px dengan keyboard hanya menyisakan ~300 px).
+    if (mobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(padding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  header,
+                  SizedBox(height: padding),
+                  body,
+                ],
+              ),
+            ),
+          ),
+          footer,
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(padding, padding, padding, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.onboardingStepOf(
-                        viewModel.stepNumber,
-                        viewModel.stepCount,
-                      ),
-                      style: theme.typography.body.sm.copyWith(
-                        color: theme.colors.mutedForeground,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  _LanguageToggle(settings: settings),
-                ],
-              ),
-              if (mobile)
-                FDeterminateProgress(
-                  value: viewModel.stepNumber / viewModel.stepCount,
-                ),
-              Text(
-                _stepTitle(l10n, viewModel.step),
-                style:
-                    (mobile
-                            ? theme.typography.display.xl
-                            : theme.typography.display.xl3)
-                        .copyWith(fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
+          child: header,
         ),
         Expanded(
           child: SingleChildScrollView(
             padding: EdgeInsets.all(padding),
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
-                child: switch (viewModel.step) {
-                  OnboardingStep.languageTheme => Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 24,
-                    children: [
-                      // Backup terakhir gagal dibuka: data lama (perangkat
-                      // kosong) dikembalikan, jadi wizard tampil lagi.
-                      if (AppRestart.maybeOf(context)?.restoreFailed ?? false)
-                        FAlert(
-                          key: const ValueKey('onboarding-restore-failed'),
-                          variant: .destructive,
-                          icon: const Icon(TablerIcons.alertTriangle),
-                          title: Text(l10n.homeRestoreFailedTitle),
-                          subtitle: Text(l10n.homeRestoreFailedBody),
-                        ),
-                      AppearanceTiles(viewModel: settings),
-                      if (onRestore case final restore?)
-                        _RestoreCard(onPress: restore),
-                      if (onJoin case final join?) _JoinCard(onPress: join),
-                    ],
-                  ),
-                  OnboardingStep.business => _BusinessStep(
-                    viewModel: viewModel,
-                  ),
-                  OnboardingStep.owner => _OwnerStep(viewModel: viewModel),
-                  OnboardingStep.summary => _SummaryStep(viewModel: viewModel),
-                },
-              ),
-            ),
+            child: body,
           ),
         ),
-        _Footer(viewModel: viewModel, padding: padding, mobile: mobile),
+        footer,
       ],
     );
   }
@@ -1135,7 +1171,7 @@ class _Footer extends StatelessWidget {
             key: const ValueKey('onboarding-back'),
             variant: .outline,
             onPress: running ? null : viewModel.back,
-            child: Text(l10n.buttonBack),
+            child: Flexible(child: Text(l10n.buttonBack)),
           );
     final next = FButton(
       key: const ValueKey('onboarding-next'),
@@ -1145,7 +1181,8 @@ class _Footer extends StatelessWidget {
           ? viewModel.finish.execute
           : viewModel.next,
       prefix: running ? const FCircularProgress() : null,
-      child: Text(nextLabel),
+      // Label panjang (teks Besar, ponsel 360 px) dibungkus, tidak meluap.
+      child: Flexible(child: Text(nextLabel)),
     );
     return DecoratedBox(
       decoration: BoxDecoration(

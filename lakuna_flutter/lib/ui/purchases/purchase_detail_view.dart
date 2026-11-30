@@ -22,6 +22,7 @@ import 'purchase_form_view_model.dart';
 import 'purchase_labels.dart';
 import 'purchase_print.dart';
 import '../reports/report_labels.dart' show moneyLabel;
+import '../core/app_dialog.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
@@ -505,9 +506,9 @@ class _InvoicePhotoCard extends StatelessWidget {
   final PurchaseDetailViewModel viewModel;
 
   Future<void> _remove(BuildContext context, UuidValue mediaId) async {
-    final ok = await showFDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 400),
         builder: (context, style) {

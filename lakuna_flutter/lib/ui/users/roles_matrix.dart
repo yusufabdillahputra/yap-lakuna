@@ -12,9 +12,9 @@ class _RolesMatrix extends StatelessWidget {
   Future<void> _roleDialog(BuildContext context, {RoleSummary? role}) async {
     final vm = viewModel;
     (role == null ? vm.createRole : vm.renameRole).clearResult();
-    await showFDialog<void>(
+    await showAppDialog<void>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         builder: (context, style) => _RoleNameDialog(viewModel: vm, role: role),
@@ -226,9 +226,9 @@ class _RolesMatrix extends StatelessWidget {
 /// *Hapus role …?* — `true` bila pengguna memilih hapus.
 Future<bool> _confirmDelete(BuildContext context, RoleSummary role) async {
   final l10n = AppLocalizations.of(context);
-  final result = await showFDialog<bool>(
+  final result = await showAppDialog<bool>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => Padding(

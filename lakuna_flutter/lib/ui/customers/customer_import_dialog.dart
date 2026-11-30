@@ -11,6 +11,7 @@ import '../../utils/result.dart';
 import '../core/import_template.dart';
 import 'customer_import_view_model.dart';
 import 'customer_labels.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog import pelanggan. Hasil `true` bila ada data tersimpan.
 Future<bool> showCustomerImport(
@@ -22,9 +23,9 @@ Future<bool> showCustomerImport(
   // Hasil dari callback, bukan dari nilai pop: dialog bisa ditutup lewat
   // latar atau tombol kembali setelah import tersimpan.
   var saved = false;
-  await showFDialog<void>(
+  await showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
       builder: (context, style) => CustomerImportDialog(

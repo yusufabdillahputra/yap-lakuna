@@ -7,6 +7,17 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
 
 ## [Unreleased]
 
+## [0.173.0] - 2026-11-30
+
+Perbaikan tampilan di ponsel Android (F1-20b): **keyboard tidak lagi
+menutupi form**, dan **dialog tidak lagi ketarik ke atas lalu terpotong**
+saat keyboard muncul. Ditemukan pemilik saat menguji versi mobile: PIN di
+setup pertama tertutup keyboard, dan banyak dialog terpotong. Semua dialog
+(57) dan lembar bawah kini lewat satu komponen bersama, jadi perbaikannya
+berlaku di semua layar. Tanpa keyboard, tampilan desktop dan tablet tidak
+berubah. Rilis ini juga membawa **Buku Panduan Teknis Lakuna** (PDF +
+DOCX) yang digabung ke `main` setelah v0.172.0.
+
 ### Ditambahkan
 
 - **Buku Panduan Teknis Lakuna** (`docs/panduan/`, PDF 54 halaman dan
@@ -21,8 +32,81 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
   tersedia. Sumbernya Markdown, dibangun dengan
   `python3 docs/panduan/alat/build.py` (pandoc + Chromium).
 
+### Diperbaiki
+
+- **Setup toko (1.1) di ponsel**: kolom PIN, ulangi PIN, dan tombol
+  *Lanjut* tertutup keyboard dan tidak bisa digulir ke atasnya. Layar
+  setup kini menyisihkan tinggi keyboard; di ponsel judul langkah ikut
+  digulir bersama isian sehingga isian dan tombol muat di atas keyboard
+  (ponsel 360×640 dengan keyboard hanya menyisakan ±300 px).
+- **Login (1.2)** masuk sebagai pemilik: kolom kata sandi dan tombol
+  *Masuk* kini di atas keyboard. Hal yang sama untuk layar web *Gabung*,
+  *Login pemilik*, dan *Sesi berakhir* di browser ponsel.
+- **Dialog ketarik ke atas dan terpotong saat keyboard muncul.** Dialog
+  yang dibuka dari halaman di dalam menu dihitung keyboard dua kali:
+  kerangka halaman sudah mengecilkan isi setinggi keyboard, lalu dialog
+  menyisihkan keyboard sekali lagi. Di ponsel kecil ruang dialog menjadi
+  0 px, sehingga dialog terjepit dan terdorong ke bawah status bar. Contoh:
+  dialog shift, kategori pelanggan, kategori pengeluaran, meja & area,
+  jumlah barang, diskon, alasan void.
+- **Dialog masuk ke bawah status bar / poni kamera** di Android 15+ (selalu
+  edge-to-edge). Semua dialog kini memakai area aman.
+- **Isi dialog tinggi terpotong saat keyboard terbuka.** Isi dialog kini
+  ditata setinggi ruang tanpa keyboard lalu bisa digulir; isian yang sedang
+  diketik otomatis digulir ke tampilan. Dialog pendek tetap utuh di atas
+  keyboard. Setelah keyboard ditutup, dialog kembali persis seperti
+  semula (juga bila keyboard ditutup bertahap per frame seperti di
+  Android 11+). Di tablet dengan keyboard layar, dialog kini juga digulir
+  alih-alih dikecilkan.
+- **Lembar kategori produk di ponsel** (Master data) naik ke bawah header
+  dan bagian bawahnya terpotong karena jarak keyboard ditambahkan dua kali.
+  Lembar bawah kini dibatasi ke ruang antara status bar dan keyboard.
+- Tombol *Lanjut* / *Kembali* di setup tidak meluap bila labelnya panjang
+  (teks *Besar*, layar 360 px).
+- `docs/server/vps.md` › *Backup dan pulihkan* tidak lagi menyebut bahwa
+  perangkat mengirim ulang data setelah server dipulihkan. Perangkat tidak
+  mengirim ulang perubahan yang sudah diterima server, dan posisi tarik
+  datanya lebih maju dari server yang dipulihkan, jadi pemulihan kini
+  ditandai sebagai jalan terakhir dan pindah VPS menghentikan server lama
+  sebelum backup terakhir.
+
 ### Catatan teknis
 
+- Komponen bersama baru `lib/ui/core/app_dialog.dart`: `showAppDialog`,
+  `AppDialog` (pengganti `FDialog` dengan parameter yang sama), dan
+  `showAppSheet`. `AppDialog` = `SafeArea` + jarak keyboard tanpa animasi
+  (bukan `AnimatedPadding` `FDialog`, supaya isian berfokus digulir ke
+  tampilan pada frame yang sama) + isi di dalam `SingleChildScrollView`
+  dengan tinggi maksimum = tinggi ruang dialog terakhir saat keyboard
+  tertutup. Keyboard dibaca dari `View` dan setiap perubahan metrik
+  membangun ulang isi (`WidgetsBindingObserver`). Struktur pohon sama dengan atau tanpa keyboard agar fokus isian
+  tidak hilang. Tes `app_dialog_usage_test.dart` menolak `FDialog(`,
+  `showFDialog`, dan `showFSheet` di luar berkas itu.
+- Ditemukan saat review: versi pertama menambah tinggi keyboard penuh dan
+  hanya membaca keyboard saat ukuran dialog berubah. Di menu ponsel,
+  kerangka halaman berhenti mengecil begitu keyboard lebih pendek dari
+  navigasi bawah, jadi saat keyboard ditutup bertahap tinggi keyboard
+  terakhir (±60 px) tertinggal dan tombol *Simpan* dialog daftar turun di
+  bawah area terlihat. Kini tinggi tanpa keyboard diingat dan keyboard
+  dibaca reaktif.
+- `AppShell` menghapus `viewInsets` bawah, jarak atas (dipakai header),
+  dan jarak bawah di ponsel (dipakai navigasi bawah) dari `MediaQuery`
+  isi halaman lewat widget `_ShellBody` (hanya bagian itu yang dibangun
+  ulang per frame keyboard). Penyebab utama dialog terjepit: `FScaffold` mengecilkan isi
+  untuk keyboard tetapi tetap meneruskan `viewInsets` ke navigator menu.
+- `KeyboardInset` (`lib/ui/core/keyboard_inset.dart`) untuk layar penuh di
+  luar `FScaffold`, setara `resizeToAvoidBottomInset`.
+- Tes baru `test/ui/core/keyboard_insets_test.dart` (ponsel 360×640,
+  status bar 32 px, keyboard 300 px): setup, login, form tinggi, dialog
+  daftar `Flexible`, dialog pendek, dialog setinggi layar, keyboard dibuka
+  dan ditutup bertahap di navigator menu, form pelanggan, dialog shift,
+  lembar kategori. Semua gagal sebelum perbaikan. Regresi:
+  di 1280×800 dan 820×1180 posisi dan ukuran dialog sama dengan `FDialog`;
+  tangkapan layar desktop dialog shift identik piksel per piksel dengan
+  v0.172.0.
+- Ditemukan saat debug: font uji Flutter (setiap huruf selebar ukuran
+  font) membuat label tombol tampak meluap di 360 px; label kini dibungkus
+  `Flexible` sehingga tahan teks panjang di perangkat sungguhan juga.
 - Perintah server di buku diuji ulang dengan paket deploy v0.172.0 di
   Docker lokal: `docker compose up`, `/readyz`, `admin activation-code`,
   backup `once`, salin backup, dan `pg_restore`.
@@ -30,15 +114,6 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
   (`InternetAddress.anyIPv6`), jadi server gagal menyala dengan
   `errno = 97` di host yang IPv6-nya dimatikan di kernel
   (`ipv6.disable=1`). Dicatat di tabel pemecahan masalah buku.
-
-### Diperbaiki
-
-- `docs/server/vps.md` › *Backup dan pulihkan* tidak lagi menyebut bahwa
-  perangkat mengirim ulang data setelah server dipulihkan. Perangkat tidak
-  mengirim ulang perubahan yang sudah diterima server, dan posisi tarik
-  datanya lebih maju dari server yang dipulihkan, jadi pemulihan kini
-  ditandai sebagai jalan terakhir dan pindah VPS menghentikan server lama
-  sebelum backup terakhir.
 
 ## [0.172.0] - 2026-11-29
 
@@ -9887,7 +9962,8 @@ sinkronisasi, dan kerangka aplikasi dengan tema Forui `conhcc`.
 - Tes integrasi server memakai PostgreSQL tertanam Serverpod dan berjalan di
   CI.
 
-[Unreleased]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.172.0...HEAD
+[Unreleased]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.173.0...HEAD
+[0.173.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.172.0...v0.173.0
 [0.172.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.171.0...v0.172.0
 [0.171.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.170.0...v0.171.0
 [0.170.0]: https://github.com/yusufabdillahputra/yap-lakuna/compare/v0.169.0...v0.170.0

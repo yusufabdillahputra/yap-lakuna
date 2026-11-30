@@ -11,6 +11,7 @@ import '../products/product_widgets.dart' show LoadFailedAlert;
 import '../purchases/purchase_labels.dart' show formatCalendarDate;
 import 'supplier_labels.dart';
 import 'supplier_purchases_view_model.dart';
+import '../core/app_dialog.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
@@ -20,9 +21,9 @@ Future<UuidValue?> showSupplierPurchases(
   BuildContext context,
   SuppliersRepository repository,
   Supplier supplier,
-) => showFDialog<UuidValue>(
+) => showAppDialog<UuidValue>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
     builder: (context, style) =>

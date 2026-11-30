@@ -9,6 +9,7 @@ import '../../utils/result.dart';
 import '../products/product_widgets.dart' show ChoicePill;
 import 'hosting_texts.dart';
 import 'join_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog *Gabung ke toko yang sudah memakai hosting* (onboarding dan
 /// kartu *Versi hosting*). [restart] memuat ulang aplikasi setelah data
@@ -17,10 +18,10 @@ Future<void> showJoinHosting(
   BuildContext context, {
   required HostingRepository repository,
   Future<void> Function()? restart,
-}) => showFDialog<void>(
+}) => showAppDialog<void>(
   context: context,
   barrierDismissible: false,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
     builder: (context, style) =>

@@ -19,6 +19,7 @@ import 'customer_labels.dart';
 import 'customer_panel_view_model.dart';
 import 'debt_payment_void_dialog.dart';
 import 'customers_view.dart' show debtTone;
+import '../core/app_dialog.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
@@ -143,9 +144,9 @@ class CustomerPanel extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final name = viewModel.detail?.customer.name ?? '';
-    final ok = await showFDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 400),
         builder: (context, style) => Padding(

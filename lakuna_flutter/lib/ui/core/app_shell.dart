@@ -19,6 +19,7 @@ import 'menu.dart';
 import '../../routing/routes.dart';
 import '../hosting/sync_status_chip.dart';
 import '../web/web_session_ended_view.dart' show signOutWeb;
+import 'app_dialog.dart';
 
 /// Kerangka aplikasi: bilah atas (dengan staf bertugas dan *Ganti kasir*),
 /// sidebar (tablet/desktop) atau navigasi bawah (mobile), dan isi halaman.
@@ -170,7 +171,7 @@ class AppShell extends StatelessWidget {
                     ),
                 ],
               ),
-              child: child,
+              child: _ShellBody(bottomBar: true, child: child),
             );
           }
           return FScaffold(
@@ -184,7 +185,7 @@ class AppShell extends StatelessWidget {
               compact: size == LayoutSize.tablet,
               isSelected: _isSelected,
             ),
-            child: child,
+            child: _ShellBody(bottomBar: false, child: child),
           );
         },
       ),
@@ -193,7 +194,7 @@ class AppShell extends StatelessWidget {
 
   /// Lembar *Lainnya* (mobile): menu yang tidak muat di navigasi bawah.
   void _showMore(BuildContext context, List<MenuGroup> groups) {
-    showFSheet<void>(
+    showAppSheet<void>(
       context: context,
       side: .btt,
       builder: (sheetContext) {
@@ -278,10 +279,10 @@ class _OutletPickerState extends State<_OutletPicker> {
   Future<void> _pick() async {
     final l10n = AppLocalizations.of(context);
     final current = widget.store.current?.outlet.id;
-    final picked = await showFDialog<Outlet>(
+    final picked = await showAppDialog<Outlet>(
       context: context,
       useRootNavigator: true,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
         builder: (context, style) => Padding(
@@ -465,4 +466,28 @@ class _Sidebar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Isi halaman di dalam [FScaffold]. FScaffold sudah mengecilkan isi
+/// setinggi keyboard, jadi viewInsets dihapus agar dialog dan lembar di
+/// navigator menu tidak menyisihkan keyboard untuk kedua kalinya (dialog
+/// terjepit dan ketarik ke atas). Jarak status bar sudah dipakai header,
+/// dan jarak bawah dipakai navigasi bawah di ponsel.
+///
+/// Widget tersendiri agar perubahan MediaQuery (mis. keyboard per frame)
+/// hanya membangun ulang bagian ini, bukan header dan menu.
+class _ShellBody extends StatelessWidget {
+  const _ShellBody({required this.bottomBar, required this.child});
+
+  /// Ponsel: navigasi bawah memakai jarak bawah.
+  final bool bottomBar;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery(
+    data: MediaQuery.of(context)
+        .removeViewInsets(removeBottom: true)
+        .removePadding(removeTop: true, removeBottom: bottomBar),
+    child: child,
+  );
 }

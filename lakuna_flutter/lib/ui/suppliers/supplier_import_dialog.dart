@@ -12,6 +12,7 @@ import '../core/import_template.dart';
 import '../customers/customer_import_view_model.dart' show ImportFileProblem;
 import 'supplier_import_view_model.dart';
 import 'supplier_labels.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog import supplier (F1-14b). Hasil `true` bila ada data tersimpan.
 Future<bool> showSupplierImport(
@@ -23,9 +24,9 @@ Future<bool> showSupplierImport(
   // Hasil dari callback, bukan dari nilai pop: dialog bisa ditutup lewat
   // latar atau tombol kembali setelah import tersimpan.
   var saved = false;
-  await showFDialog<void>(
+  await showAppDialog<void>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
       builder: (context, style) => SupplierImportDialog(

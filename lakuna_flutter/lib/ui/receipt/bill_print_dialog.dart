@@ -8,6 +8,7 @@ import '../../l10n/gen/app_localizations.dart';
 import 'bill_print_job.dart';
 import 'printer_labels.dart';
 import 'receipt_paper_view.dart';
+import '../core/app_dialog.dart';
 
 /// Judul dan isi tagihan pada waktu cetak tertentu. Lebih dari satu
 /// tagihan (semua tamu, F1-10r) ditampilkan berurutan dan dicetak sebagai
@@ -31,9 +32,9 @@ Future<void> showBillPrintDialog(
   required ReceiptPaper Function() paper,
   required Uint8List? Function() logo,
   required BillPrintPreview? Function(AppLocalizations l10n) preview,
-}) => showFDialog<void>(
+}) => showAppDialog<void>(
   context: context,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 460),
     builder: (context, style) => ListenableBuilder(

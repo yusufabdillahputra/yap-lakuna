@@ -9,6 +9,8 @@ import '../../data/repositories/hosting_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../utils/result.dart';
 import '../hosting/hosting_texts.dart' show formatCount;
+import '../core/app_dialog.dart';
+import '../core/keyboard_inset.dart';
 
 /// Kode galat sync yang berarti token web tidak berlaku lagi (F2-02
 /// aturan 5): kedaluwarsa, dicabut, atau tidak dikenal server.
@@ -133,60 +135,62 @@ class _WebSessionEndedViewState extends State<WebSessionEndedView> {
     final unsent = widget.unsent;
     return ColoredBox(
       color: theme.colors.background,
-      child: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: FCard(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    key: const ValueKey('web-session-ended'),
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 12,
-                    children: [
-                      Text(
-                        l10n.webSessionEndedTitle,
-                        style: theme.typography.display.lg.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Text(
-                        widget.expired
-                            ? l10n.webSessionEndedExpired
-                            : l10n.webSessionEndedRevoked,
-                        style: theme.typography.body.sm.copyWith(
-                          color: theme.colors.mutedForeground,
-                        ),
-                      ),
-                      if (unsent != null && unsent > 0)
-                        FAlert(
-                          key: const ValueKey('web-session-ended-unsent'),
-                          variant: .destructive,
-                          icon: const Icon(TablerIcons.alertTriangle),
-                          title: Text(
-                            l10n.webUnsentChanges(formatCount(unsent)),
+      child: KeyboardInset(
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: FCard(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      key: const ValueKey('web-session-ended'),
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 12,
+                      children: [
+                        Text(
+                          l10n.webSessionEndedTitle,
+                          style: theme.typography.display.lg.copyWith(
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      FButton(
-                        key: const ValueKey('web-session-ended-signout'),
-                        variant: unsent != null && unsent > 0
-                            ? .destructive
-                            : .primary,
-                        onPress: unsent == null || _busy ? null : _signOut,
-                        prefix: _busy
-                            ? const FCircularProgress()
-                            : const Icon(TablerIcons.logout),
-                        child: Text(
-                          unsent != null && unsent > 0
-                              ? l10n.webSignOutNow
-                              : l10n.webSignInAgain,
+                        Text(
+                          widget.expired
+                              ? l10n.webSessionEndedExpired
+                              : l10n.webSessionEndedRevoked,
+                          style: theme.typography.body.sm.copyWith(
+                            color: theme.colors.mutedForeground,
+                          ),
                         ),
-                      ),
-                    ],
+                        if (unsent != null && unsent > 0)
+                          FAlert(
+                            key: const ValueKey('web-session-ended-unsent'),
+                            variant: .destructive,
+                            icon: const Icon(TablerIcons.alertTriangle),
+                            title: Text(
+                              l10n.webUnsentChanges(formatCount(unsent)),
+                            ),
+                          ),
+                        FButton(
+                          key: const ValueKey('web-session-ended-signout'),
+                          variant: unsent != null && unsent > 0
+                              ? .destructive
+                              : .primary,
+                          onPress: unsent == null || _busy ? null : _signOut,
+                          prefix: _busy
+                              ? const FCircularProgress()
+                              : const Icon(TablerIcons.logout),
+                          child: Text(
+                            unsent != null && unsent > 0
+                                ? l10n.webSignOutNow
+                                : l10n.webSignInAgain,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -237,10 +241,10 @@ Future<void> _signOutWeb(
 
 Future<bool> _confirmUnsent(BuildContext context, int unsent) async {
   final l10n = AppLocalizations.of(context);
-  final result = await showFDialog<bool>(
+  final result = await showAppDialog<bool>(
     context: context,
     useRootNavigator: true,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       builder: (context, style) => Padding(

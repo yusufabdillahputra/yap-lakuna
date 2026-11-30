@@ -25,6 +25,7 @@ import 'customer_picker.dart';
 import 'discount_dialog.dart';
 import 'parked_sales_sheet.dart';
 import 'payment_view.dart';
+import '../core/app_dialog.dart';
 
 /// Layar kasir retail (1.4 / 1.11 / 1.11b, F1-04) beserta tahap bayar
 /// (1.5 / 1.5c, F1-05). Memiliki [CashierViewModel].
@@ -546,9 +547,9 @@ Future<void> _tapProduct(
 ) async {
   if (vm.tapProduct(product)) return;
   final options = vm.optionsFor(product);
-  final picked = await showFDialog<SaleOption>(
+  final picked = await showAppDialog<SaleOption>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       builder: (context, style) => _OptionPicker(
         product: product,
@@ -761,9 +762,9 @@ Future<void> _editQuantity(
   int index,
 ) async {
   final line = vm.lines[index];
-  final qty = await showFDialog<Qty>(
+  final qty = await showAppDialog<Qty>(
     context: context,
-    builder: (context, style, animation) => FDialog(
+    builder: (context, style, animation) => AppDialog(
       animation: animation,
       builder: (context, style) => _QuantityDialog(line: line),
     ),
@@ -1499,7 +1500,7 @@ class _MobileCashier extends StatelessWidget {
           : ApprovalScope(session: session, child: inner);
     }
 
-    final pay = await showFSheet<bool>(
+    final pay = await showAppSheet<bool>(
       context: context,
       side: FLayout.btt,
       mainAxisMaxRatio: 0.85,

@@ -11,6 +11,7 @@ import '../core/format.dart';
 import '../settings/backup_section.dart'
     show BackupUnlockFields, backupRestoreError;
 import 'setup_restore_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog *Pulihkan dari backup* di onboarding (F1-19b). [restart] memuat
 /// ulang aplikasi setelah backup disiapkan.
@@ -19,11 +20,11 @@ Future<void> showSetupRestore(
   required BackupRepository repository,
   required BackupFiles files,
   Future<void> Function()? restart,
-}) => showFDialog<void>(
+}) => showAppDialog<void>(
   context: context,
   // Ditutup hanya lewat Batal: ketukan latar tidak melewati `PopScope`.
   barrierDismissible: false,
-  builder: (context, style, animation) => FDialog(
+  builder: (context, style, animation) => AppDialog(
     animation: animation,
     constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
     builder: (context, style) => SetupRestoreDialog(

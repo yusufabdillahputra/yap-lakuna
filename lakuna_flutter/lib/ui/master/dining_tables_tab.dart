@@ -12,6 +12,7 @@ import '../../utils/result.dart';
 import '../core/confirm_discard.dart';
 import '../products/product_widgets.dart';
 import 'dining_setup_view_model.dart';
+import '../core/app_dialog.dart';
 
 /// Pesan galat aksi Meja & area.
 String diningSetupErrorMessage(
@@ -387,14 +388,14 @@ class _DiningTablesTabState extends State<DiningTablesTab> {
 // --- Dialog -------------------------------------------------------------------
 
 Future<T?> _showDialog<T>(BuildContext context, WidgetBuilder builder) =>
-    showFDialog<T>(
+    showAppDialog<T>(
       context: context,
       // Menutupi menu samping; ketukan di luar dan Esc lewat `maybePop`
       // agar dialog yang berubah bertanya dulu (F1-10n).
       useRootNavigator: true,
       barrierDismissible: false,
       builder: (context, style, animation) => TapOutsideToPop(
-        child: FDialog(
+        child: AppDialog(
           animation: animation,
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 440),
           builder: (context, style) => builder(context),

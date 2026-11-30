@@ -12,6 +12,7 @@ import '../core/confirm_discard.dart';
 import '../customers/customer_labels.dart' show formatPhone;
 import 'supplier_form_view_model.dart';
 import 'supplier_labels.dart';
+import '../core/app_dialog.dart';
 
 /// Dialog tambah/ubah supplier. Hasil = supplier tersimpan, `null` bila
 /// dibatalkan.
@@ -19,14 +20,14 @@ Future<Supplier?> showSupplierForm(
   BuildContext context,
   SuppliersRepository repository, {
   Supplier? supplier,
-}) => showFDialog<Supplier>(
+}) => showAppDialog<Supplier>(
   context: context,
   // Menutupi menu samping agar isian tidak hilang karena pindah menu
   // (F1-13e).
   useRootNavigator: true,
   barrierDismissible: false,
   builder: (context, style, animation) => TapOutsideToPop(
-    child: FDialog(
+    child: AppDialog(
       animation: animation,
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
       builder: (context, style) =>

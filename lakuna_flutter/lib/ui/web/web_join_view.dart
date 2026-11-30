@@ -13,6 +13,7 @@ import '../../utils/result.dart';
 import '../core/theme/theme.dart';
 import '../hosting/hosting_texts.dart';
 import 'web_join_view_model.dart';
+import '../core/keyboard_inset.dart';
 
 /// Aplikasi kecil layar masuk web, dipakai sebelum database toko terbuka
 /// (belum ada pengaturan tema dan bahasa toko, jadi mengikuti sistem).
@@ -121,20 +122,22 @@ class _WebJoinViewState extends State<WebJoinView> {
     final theme = context.theme;
     return ColoredBox(
       color: theme.colors.background,
-      child: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: ListenableBuilder(
-                listenable: _vm,
-                builder: (context, _) => FCard(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: _vm.preparing
-                        ? _Preparing(vm: _vm, onCancelled: widget.onCancelled)
-                        : _Form(vm: _vm, onUseLogin: widget.onUseLogin),
+      child: KeyboardInset(
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: ListenableBuilder(
+                  listenable: _vm,
+                  builder: (context, _) => FCard(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: _vm.preparing
+                          ? _Preparing(vm: _vm, onCancelled: widget.onCancelled)
+                          : _Form(vm: _vm, onUseLogin: widget.onUseLogin),
+                    ),
                   ),
                 ),
               ),

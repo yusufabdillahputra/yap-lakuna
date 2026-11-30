@@ -7,6 +7,7 @@ import 'package:lakuna_domain/lakuna_domain.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../core/drawer_shortfall_note.dart';
 import '../core/format.dart';
+import '../core/app_dialog.dart';
 
 /// Membuka dialog batal pembayaran piutang/hutang [payment] (F1-13c).
 /// [onConfirm] menjalankan batal dan mengembalikan galatnya (`null` =
@@ -19,9 +20,9 @@ Future<bool> showDebtPaymentVoidDialog(
   required String Function(Exception error) errorMessage,
   Money? drawerCash,
 }) async =>
-    await showFDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
-      builder: (context, style, animation) => FDialog(
+      builder: (context, style, animation) => AppDialog(
         animation: animation,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 480),
         builder: (context, style) => _VoidDialog(
