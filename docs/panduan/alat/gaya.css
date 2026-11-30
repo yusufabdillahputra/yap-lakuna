@@ -1,0 +1,69 @@
+/* Gaya cetak buku panduan Lakuna (Forui conhcc: Zinc + Sky, Montserrat + DM Sans). */
+@font-face { font-family: "DM Sans"; src: url("FONT_DIR/pdf/DMSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "DM Sans"; src: url("FONT_DIR/pdf/DMSans-SemiBold.ttf"); font-weight: 600 700; }
+@font-face { font-family: "DM Sans"; src: url("FONT_DIR/pdf/DMSans-Italic.ttf"); font-style: italic; }
+@font-face { font-family: "Montserrat"; src: url("FONT_DIR/Montserrat/Montserrat.ttf"); font-weight: 100 900; }
+@font-face { font-family: "DM Mono"; src: url("FONT_DIR/DM_Mono/DMMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "DM Mono"; src: url("FONT_DIR/DM_Mono/DMMono-Medium.ttf"); font-weight: 500 700; }
+
+:root {
+  --sky: #0069A8; --sky-gelap: #00598A; --sky-muda: #E0F2FE; --sky-latar: #F0F9FF;
+  --teks: #18181B; --teks-2: #52525B; --garis: #E4E4E7; --latar-2: #F4F4F5;
+}
+html { font-size: 10.5pt; }
+body { font-family: "DM Sans", Arial, sans-serif; color: var(--teks); line-height: 1.5; margin: 0; }
+p { margin: 0 0 0.6em; orphans: 3; widows: 3; }
+a { color: var(--sky); text-decoration: none; }
+strong { font-weight: 700; }
+
+h1, h2, h3 { font-family: "Montserrat", Arial, sans-serif; color: var(--teks); break-after: avoid; }
+h1 { font-size: 21pt; font-weight: 700; margin: 0 0 0.7em; padding-bottom: 0.3em; border-bottom: 3px solid var(--sky); break-before: page; }
+h2 { font-size: 13.5pt; font-weight: 700; color: var(--sky-gelap); margin: 1.3em 0 0.45em; }
+h3 { font-size: 11.5pt; font-weight: 700; margin: 1.1em 0 0.4em; }
+h1.bagian { border: none; border-left: 10px solid var(--sky); font-size: 28pt; color: var(--sky); margin: 0; padding: 0 0 0 16px; margin-top: 85mm; break-after: page; }
+
+ul, ol { margin: 0 0 0.7em; padding-left: 1.4em; }
+li { margin: 0.18em 0; }
+li > p { margin: 0; }
+
+code { font-family: "DM Mono", monospace; font-size: 0.9em; background: var(--latar-2); padding: 0.05em 0.3em; border-radius: 3px; }
+pre { background: #18181B; color: #F4F4F5; border-radius: 6px; padding: 0.75em 0.95em; margin: 0.3em 0 0.9em; white-space: pre-wrap; word-break: break-word; break-inside: avoid; font-size: 8.6pt; line-height: 1.45; }
+pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+pre.text { background: #F4F4F5; color: #27272A; border-left: 3px solid #A1A1AA; }
+
+table { border-collapse: collapse; width: 100%; margin: 0.4em 0 1em; font-size: 9pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--sky); color: #fff; text-align: left; font-weight: 700; padding: 5px 7px; }
+td { border-bottom: 1px solid var(--garis); padding: 5px 7px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #FAFAFA; }
+
+figure { margin: 0.6em 0 1.1em; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid var(--garis); border-radius: 6px; }
+figure img[src$=".svg"] { border: none; }
+figcaption { font-size: 8.8pt; color: var(--teks-2); margin-top: 0.35em; font-style: italic; }
+
+div.catatan, div.peringatan, div.belum { border-radius: 6px; padding: 0.6em 0.9em; margin: 0.5em 0 1em; break-inside: avoid; border-left: 4px solid; }
+div.catatan { background: var(--sky-latar); border-color: var(--sky); }
+div.peringatan { background: #FFFBEB; border-color: #D97706; }
+div.belum { background: #F4F4F5; border-color: #71717A; }
+div.catatan p:last-child, div.peringatan p:last-child, div.belum p:last-child { margin-bottom: 0; }
+
+/* Sampul dan daftar isi */
+.sampul { height: 297mm; box-sizing: border-box; background: var(--sky); color: #fff; padding: 30mm 22mm; position: relative; break-after: page; }
+.sampul .merek { display: flex; align-items: center; gap: 12px; font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: 20pt; }
+.sampul .merek img { width: 54px; height: 54px; border-radius: 12px; background: #fff; }
+.sampul h1 { color: #fff; border: none; font-size: 34pt; line-height: 1.15; margin: 48mm 0 6mm; break-before: auto; }
+.sampul .sub { font-size: 15pt; line-height: 1.4; color: #E0F2FE; max-width: 150mm; }
+.sampul .label { display: inline-block; margin-top: 12mm; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 11pt; }
+.sampul .bawah { position: absolute; left: 22mm; right: 22mm; bottom: 24mm; font-size: 10pt; color: #BAE6FD; display: flex; justify-content: space-between; }
+.daftar-isi { padding: 20mm 20mm 0; }
+.daftar-isi h1 { break-before: auto; }
+.daftar-isi ul { list-style: none; padding: 0; margin: 0; }
+.daftar-isi li { display: flex; align-items: baseline; margin: 0; padding: 2.2px 0; font-size: 9.6pt; }
+.daftar-isi li.l1 { font-weight: 700; margin-top: 5px; font-size: 10.2pt; }
+.daftar-isi li.l2 { padding-left: 1.6em; color: var(--teks-2); }
+.daftar-isi li.bagian { color: var(--sky); font-family: "Montserrat", Arial, sans-serif; margin-top: 12px; font-size: 11pt; }
+.daftar-isi .isi { flex: 0 1 auto; }
+.daftar-isi .titik { flex: 1 1 auto; border-bottom: 1px dotted #A1A1AA; margin: 0 6px; transform: translateY(-3px); }
+.daftar-isi .hal { flex: 0 0 auto; min-width: 2em; text-align: right; }
