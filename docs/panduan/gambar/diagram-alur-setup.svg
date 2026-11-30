@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="DM Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0069A8"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="430" fill="#FFFFFF"/>
+  <text x="30" y="36" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="700" fill="#18181B">Peta langkah: dari VPS kosong sampai kasir tersinkron</text>
+
+  <!-- Baris 1 -->
+  <g font-size="13">
+    <rect x="30" y="62" width="210" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="58" cy="90" r="16" fill="#0069A8"/><text x="58" y="95" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="84" y="95" font-size="15" font-weight="700" fill="#18181B">Sewa VPS</text>
+    <text x="46" y="124" fill="#52525B">IDCloudhost / Hostinger</text>
+    <text x="46" y="144" fill="#52525B">Ubuntu 24.04, 2 GB RAM</text>
+    <text x="46" y="162" fill="#71717A" font-size="12">Bab 9 dan 10</text>
+
+    <rect x="270" y="62" width="210" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="298" cy="90" r="16" fill="#0069A8"/><text x="298" y="95" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="324" y="95" font-size="15" font-weight="700" fill="#18181B">Masuk SSH</text>
+    <text x="286" y="124" fill="#52525B">Terminal / PowerShell</text>
+    <text x="286" y="144" fill="#52525B">ssh root@IP-VPS</text>
+    <text x="286" y="162" fill="#71717A" font-size="12">Bab 11</text>
+
+    <rect x="510" y="62" width="210" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="538" cy="90" r="16" fill="#0069A8"/><text x="538" y="95" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="564" y="95" font-size="15" font-weight="700" fill="#18181B">Amankan</text>
+    <text x="526" y="124" fill="#52525B">User non-root, SSH key,</text>
+    <text x="526" y="144" fill="#52525B">firewall, update otomatis</text>
+    <text x="526" y="162" fill="#71717A" font-size="12">Bab 12</text>
+
+    <rect x="750" y="62" width="220" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="778" cy="90" r="16" fill="#0069A8"/><text x="778" y="95" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <text x="804" y="95" font-size="15" font-weight="700" fill="#18181B">Pasang Docker</text>
+    <text x="766" y="124" fill="#52525B">Docker Engine +</text>
+    <text x="766" y="144" fill="#52525B">Docker Compose v2</text>
+    <text x="766" y="162" fill="#71717A" font-size="12">Bab 13</text>
+  </g>
+  <path d="M240 117 L268 117" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M480 117 L508 117" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M720 117 L748 117" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M860 172 L860 200 L135 200 L135 226" fill="none" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- Baris 2 -->
+  <g font-size="13">
+    <rect x="30" y="230" width="210" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="58" cy="258" r="16" fill="#0069A8"/><text x="58" y="263" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+    <text x="84" y="263" font-size="15" font-weight="700" fill="#18181B">Domain &amp; DNS</text>
+    <text x="46" y="292" fill="#52525B">A record sync.tokoanda.id</text>
+    <text x="46" y="312" fill="#52525B">ke IP VPS (tanpa AAAA)</text>
+    <text x="46" y="330" fill="#71717A" font-size="12">Bab 14</text>
+
+    <rect x="270" y="230" width="210" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="298" cy="258" r="16" fill="#0069A8"/><text x="298" y="263" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+    <text x="324" y="263" font-size="15" font-weight="700" fill="#18181B">Deploy Lakuna</text>
+    <text x="286" y="292" fill="#52525B">Paket deploy, isi .env,</text>
+    <text x="286" y="312" fill="#52525B">docker compose up -d</text>
+    <text x="286" y="330" fill="#71717A" font-size="12">Bab 15</text>
+
+    <rect x="510" y="230" width="210" height="110" rx="12" fill="#F0F9FF" stroke="#0069A8"/>
+    <circle cx="538" cy="258" r="16" fill="#0069A8"/><text x="538" y="263" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+    <text x="564" y="263" font-size="15" font-weight="700" fill="#18181B">Kode aktivasi</text>
+    <text x="526" y="292" fill="#52525B">./bin/admin</text>
+    <text x="526" y="312" fill="#52525B">activation-code</text>
+    <text x="526" y="330" fill="#71717A" font-size="12">Bab 16</text>
+
+    <rect x="750" y="230" width="220" height="110" rx="12" fill="#0069A8"/>
+    <circle cx="778" cy="258" r="16" fill="#FFFFFF"/><text x="778" y="263" font-size="14" font-weight="700" fill="#0069A8" text-anchor="middle">8</text>
+    <text x="804" y="263" font-size="15" font-weight="700" fill="#FFFFFF">Hubungkan aplikasi</text>
+    <text x="766" y="292" fill="#E0F2FE">Pengaturan › Versi hosting</text>
+    <text x="766" y="312" fill="#E0F2FE">lalu perangkat lain gabung</text>
+    <text x="766" y="330" fill="#BAE6FD" font-size="12">Bab 16</text>
+  </g>
+  <path d="M240 285 L268 285" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M480 285 L508 285" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M720 285 L748 285" stroke="#0069A8" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <rect x="30" y="364" width="940" height="46" rx="10" fill="#F4F4F5"/>
+  <text x="50" y="393" font-size="14" fill="#3F3F46"><tspan font-weight="700" fill="#18181B">Setelah berjalan: </tspan>backup ke luar VPS tiap minggu (Bab 19), perbarui server sebelum aplikasi (Bab 20), pantau disk (Bab 21).</text>
+</svg>

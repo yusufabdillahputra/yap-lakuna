@@ -636,5 +636,5 @@ Tugas 3 dan 6.
   `https://localhost/app/` → login + TOTP (kode dari `totpCode` di skrip
   uji) → dashboard → ubah harga → perangkat Linux Xvfb menerima. Tangkapan
   layar.
-- [ ] Rilis 0.172.0: PR, CI, review, merge; cek rilis memuat 8 aset +
+- [x] Rilis 0.172.0: PR, CI, review, merge; cek rilis memuat 8 aset +
   `lakuna-0.172.0-web.zip` dan image `lakuna-caddy:0.172.0` berisi `/app/`.

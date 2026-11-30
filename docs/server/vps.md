@@ -12,6 +12,10 @@ untuk dua keperluan:
 Server yang sama juga menyajikan **Lakuna versi web** di
 `https://<domain>/app/` (lihat [Versi web](#versi-web)).
 
+Untuk pemula, versi lebih rinci (keamanan dasar VPS, contoh IDCloudhost
+dan Hostinger, pemecahan masalah) ada di
+[Buku Panduan Teknis Lakuna](../panduan/README.md) (PDF dan DOCX).
+
 Isi paket ada di [`lakuna_server/deploy/`](../../lakuna_server/deploy):
 
 | Berkas | Isi |

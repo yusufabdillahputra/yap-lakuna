@@ -7,6 +7,30 @@ mengikuti [Semantic Versioning](https://semver.org/lang/id/). Selama versi
 
 ## [Unreleased]
 
+### Ditambahkan
+
+- **Buku Panduan Teknis Lakuna** (`docs/panduan/`, PDF 52 halaman dan
+  DOCX) untuk pembaca teknis pemula: ringkasan memakai aplikasi (setup
+  toko, kasir, F&B, produk, stok, laporan, backup) dan setup server di VPS
+  langkah demi langkah dengan contoh IDCloudhost dan Hostinger: SSH,
+  keamanan dasar (user non-root, SSH key, `ufw`, `fail2ban`, pembaruan
+  otomatis, swap), Docker, DNS, menjalankan paket deploy, aktivasi dan
+  menambah perangkat, versi web, object storage, backup ke luar VPS,
+  pindah VPS, pembaruan dan kembali ke versi lama, perawatan rutin, alur
+  diagnosis, serta lampiran perintah, isi `.env`, dan daftar yang belum
+  tersedia. Sumbernya Markdown, dibangun dengan
+  `python3 docs/panduan/alat/build.py` (pandoc + Chromium).
+
+### Catatan teknis
+
+- Perintah server di buku diuji ulang dengan paket deploy v0.172.0 di
+  Docker lokal: `docker compose up`, `/readyz`, `admin activation-code`,
+  backup `once`, salin backup, dan `pg_restore`.
+- Ditemukan saat uji: Serverpod 4.1 selalu mendengarkan di alamat IPv6
+  (`InternetAddress.anyIPv6`), jadi server gagal menyala dengan
+  `errno = 97` di host yang IPv6-nya dimatikan di kernel
+  (`ipv6.disable=1`). Dicatat di tabel pemecahan masalah buku.
+
 ## [0.172.0] - 2026-11-29
 
 Tahap 4, tahap terakhir modul F2-02 (versi web dan dashboard): paket

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="DM Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52525B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#FFFFFF"/>
+
+  <!-- Start -->
+  <rect x="300" y="14" width="400" height="44" rx="22" fill="#18181B"/>
+  <text x="500" y="42" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aplikasi: "Server tidak bisa dihubungi"</text>
+  <path d="M500 58 L500 80" stroke="#52525B" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Q1 -->
+  <rect x="290" y="82" width="420" height="58" rx="10" fill="#F0F9FF" stroke="#0069A8" stroke-width="2"/>
+  <text x="500" y="106" font-size="14" font-weight="700" fill="#18181B" text-anchor="middle">1. Buka https://domain/readyz di browser HP.</text>
+  <text x="500" y="126" font-size="13" fill="#52525B" text-anchor="middle">Muncul halaman (status 200) dengan ikon gembok?</text>
+
+  <path d="M710 111 L 790 111 L 790 160" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="722" y="104" font-size="13" font-weight="700" fill="#16A34A">Ya</text>
+  <rect x="690" y="162" width="290" height="140" rx="10" fill="#F0FDF4" stroke="#16A34A"/>
+  <text x="704" y="186" font-size="14" font-weight="700" fill="#14532D">Server sehat. Periksa perangkat:</text>
+  <text x="704" y="210" font-size="13" fill="#3F3F46">• alamat https://domain tanpa /app/</text>
+  <text x="704" y="230" font-size="13" fill="#3F3F46">• internet perangkat (buka situs lain)</text>
+  <text x="704" y="250" font-size="13" fill="#3F3F46">• tanggal &amp; jam perangkat otomatis</text>
+  <text x="704" y="270" font-size="13" fill="#3F3F46">• "Server perlu diperbarui" → Bab 20</text>
+  <text x="704" y="290" font-size="13" fill="#3F3F46">• HTTP 429 → naikkan batas laju</text>
+
+  <path d="M500 140 L500 170" stroke="#DC2626" stroke-width="2" marker-end="url(#a)"/>
+  <text x="510" y="160" font-size="13" font-weight="700" fill="#DC2626">Tidak</text>
+
+  <!-- Q2 -->
+  <rect x="200" y="172" width="460" height="58" rx="10" fill="#F0F9FF" stroke="#0069A8" stroke-width="2"/>
+  <text x="430" y="196" font-size="14" font-weight="700" fill="#18181B" text-anchor="middle">2. nslookup domain menghasilkan IP VPS?</text>
+  <text x="430" y="216" font-size="13" fill="#52525B" text-anchor="middle">(dan tidak ada AAAA record)</text>
+  <path d="M200 201 L 120 201 L 120 250" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#a)"/>
+  <text x="132" y="194" font-size="13" font-weight="700" fill="#DC2626">Tidak</text>
+  <rect x="20" y="252" width="220" height="64" rx="10" fill="#FEF2F2" stroke="#DC2626"/>
+  <text x="34" y="276" font-size="13" font-weight="700" fill="#7F1D1D">Perbaiki A record (Bab 14),</text>
+  <text x="34" y="296" font-size="13" fill="#3F3F46">tunggu 5 sampai 30 menit.</text>
+
+  <path d="M430 230 L430 262" stroke="#16A34A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="440" y="252" font-size="13" font-weight="700" fill="#16A34A">Ya</text>
+
+  <!-- Q3 -->
+  <rect x="260" y="264" width="340" height="58" rx="10" fill="#F0F9FF" stroke="#0069A8" stroke-width="2"/>
+  <text x="430" y="288" font-size="14" font-weight="700" fill="#18181B" text-anchor="middle">3. Bisa SSH ke VPS?</text>
+  <text x="430" y="308" font-size="13" fill="#52525B" text-anchor="middle">ssh admin@IP-VPS</text>
+  <path d="M260 293 L 250 293 L 250 360 L 240 360" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#a)"/>
+  <text x="196" y="345" font-size="13" font-weight="700" fill="#DC2626">Tidak</text>
+  <rect x="20" y="332" width="220" height="84" rx="10" fill="#FEF2F2" stroke="#DC2626"/>
+  <text x="34" y="356" font-size="13" font-weight="700" fill="#7F1D1D">VPS mati / terkunci.</text>
+  <text x="34" y="376" font-size="13" fill="#3F3F46">Cek status di panel, pakai</text>
+  <text x="34" y="396" font-size="13" fill="#3F3F46">console panel (Bab 22.2).</text>
+
+  <path d="M430 322 L430 352" stroke="#16A34A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="440" y="342" font-size="13" font-weight="700" fill="#16A34A">Ya</text>
+
+  <!-- Q4 -->
+  <rect x="260" y="354" width="340" height="58" rx="10" fill="#F0F9FF" stroke="#0069A8" stroke-width="2"/>
+  <text x="430" y="378" font-size="14" font-weight="700" fill="#18181B" text-anchor="middle">4. docker compose ps: semua Up,</text>
+  <text x="430" y="398" font-size="13" fill="#52525B" text-anchor="middle">server dan postgres healthy?</text>
+  <path d="M600 383 L 690 383 L 690 420" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#a)"/>
+  <text x="612" y="376" font-size="13" font-weight="700" fill="#DC2626">Tidak</text>
+  <rect x="620" y="422" width="360" height="104" rx="10" fill="#FEF2F2" stroke="#DC2626"/>
+  <text x="634" y="446" font-size="13" font-weight="700" fill="#7F1D1D">docker compose logs server / caddy</text>
+  <text x="634" y="466" font-size="13" fill="#3F3F46">• rahasia .env kosong → Bab 15.2</text>
+  <text x="634" y="486" font-size="13" fill="#3F3F46">• errno 97 → IPv6 kernel (Bab 22.2)</text>
+  <text x="634" y="506" font-size="13" fill="#3F3F46">• disk penuh → df -h /, Bab 21</text>
+
+  <path d="M430 412 L430 444" stroke="#16A34A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="440" y="434" font-size="13" font-weight="700" fill="#16A34A">Ya</text>
+
+  <!-- Q5 -->
+  <rect x="230" y="446" width="380" height="58" rx="10" fill="#F0F9FF" stroke="#0069A8" stroke-width="2"/>
+  <text x="420" y="470" font-size="14" font-weight="700" fill="#18181B" text-anchor="middle">5. Port 80/443 terbuka?</text>
+  <text x="420" y="490" font-size="13" fill="#52525B" text-anchor="middle">sudo ufw status + firewall di panel penyedia</text>
+  <path d="M420 504 L420 536" stroke="#52525B" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="150" y="538" width="540" height="84" rx="10" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="166" y="562" font-size="13" font-weight="700" fill="#78350F">Tidak: buka 80/tcp, 443/tcp, 443/udp (Bab 12.5, 10.3).</text>
+  <text x="166" y="584" font-size="13" fill="#3F3F46">Ya: lihat docker compose logs caddy. Sertifikat gagal karena DNS baru</text>
+  <text x="166" y="604" font-size="13" fill="#3F3F46">berubah atau batas Let's Encrypt: tunggu 1 jam, lalu docker compose restart caddy.</text>
+</svg>
